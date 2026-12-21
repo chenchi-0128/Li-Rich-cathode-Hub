@@ -1,0 +1,20 @@
+name: Verify original classic PDF
+on:
+  push:
+    branches: [assemble-classic-04689]
+    paths: ['paper.part*']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cat paper.part{0..8} > original.pdf
+          test "$(git hash-object original.pdf)" = "61d7c7d53e5aefdec1d31270b6e12e20e8880330"
+          git config user.name "Li-Rich Hub"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add original.pdf
+          git commit -m "Verify original PDF"
+          git push origin HEAD:assemble-classic-04689
