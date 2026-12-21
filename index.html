@@ -4,12 +4,11 @@
 .card-abstract{margin:12px 0;padding:10px 12px;border-left:3px solid #26917b;background:#f4faf8;border-radius:4px 8px 8px 4px}.card-abstract h4{margin:0 0 4px;color:#245b51;font-size:14px}.card-abstract p{margin:0;white-space:pre-wrap;line-height:1.75;color:#263f4c}.card-abstract small{display:block;margin-top:5px}.card-abstract.is-pending{background:#f6f8f9;border-color:#cddbe0}.card-abstract.is-pending p{color:#596a75}
 @media(max-width:780px){#layout{display:block}aside{position:static;max-height:210px}svg{opacity:.18;width:70%}section .row{gap:10px}nav{gap:2px}nav button{padding:7px}article{padding:14px}header strong{width:100%}select{font-size:14px}}
 #search-form{margin:0}#year-filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#year-filters[hidden],#year-error[hidden]{display:none}#year-filters label{margin:0}#year-error{color:#a12727;margin:8px 0 0}.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}#q{width:auto}#archive-search{white-space:nowrap}@media(max-width:780px){#search-form #q{flex:1 1 100%;min-width:0}#year-filters{flex:1 1 100%}}
-#archive-scope{margin:0 0 12px}#archive-scope[hidden]{display:none}#topic-filters{margin-top:12px}#topic-filters[hidden]{display:none}#topic-filters button{white-space:nowrap}#topic-filters small{margin-right:2px}.topic-pill{background:#e8eef5;color:#264957}
+#topic-filters{margin-top:12px}#topic-filters[hidden]{display:none}#topic-filters button{white-space:nowrap}#topic-filters small{margin-right:2px}.topic-pill{background:#e8eef5;color:#264957}
 </style>
 <header><strong><b>Li⁺</b>　Li-Rich cathode Hub</strong><a href="#weekly">订阅月报</a><button onclick="change(3)">☆ 我的收藏</button></header>
 <main><section><svg viewBox="0 0 400 240" aria-hidden="true"><defs><pattern id="grid" width="72" height="42" patternUnits="userSpaceOnUse"><path d="M0 0H72L0 42H72Z" fill="none" stroke="#92daca" stroke-width="1"/><circle cx="36" cy="21" r="8" fill="#aaf3d9"/><circle cx="0" cy="0" r="10" fill="#ffc47d"/></pattern></defs><rect width="480" height="400" fill="url(#grid)" transform="rotate(-16 170 130)"/></svg><small>Li₂MnO₃　 /　 LITERATURE ATLAS</small><h1>富锂锰基文献数据库</h1><div id="stats" class="row">正在载入文献…</div></section>
 <nav id="tabs"></nav>
-<div class="row" id="archive-scope" role="group" aria-label="文献范围" hidden><button type="button" id="scope-month">本月文章</button><button type="button" id="scope-all">全部文献</button></div>
 <form id="search-form" class="row" role="search" aria-label="文献搜索">
  <label class="sr-only" for="q">关键词</label><input type="search" id="q" placeholder="搜索题名、作者、DOI、化学式或关键词">
  <div id="year-filters" hidden role="group" aria-label="发表年份范围">
@@ -27,4 +26,4 @@
 <details id="weekly"><summary>订阅每月文献更新 · GitHub / Atom</summary>在 <a href="https://github.com/chenchi-0128/Li-Rich-cathode-Hub">GitHub 仓库</a> 选择 Watch → Custom → Releases，接收上一个自然月的候选文献与新增精选。每月 1 日汇总，按北京时间。<a href="https://github.com/chenchi-0128/Li-Rich-cathode-Hub/releases.atom">复制或打开 Atom 地址</a></details>
 <footer><small id="status"></small><br><small>自动检索结果可能存在误收或漏收。引用次数按各题录来源显示。收藏、关注及个人核对记录只保存在当前浏览器。</small></footer></main>
 <dialog id="modal"><form method="dialog"><button style="float:right">关闭 ×</button></form><div id="body"></div></dialog>
-<script src="topics.js?v=study-topics1"></script><script src="hub.js?v=month-default1"></script></html>
+<script src="topics.js?v=study-topics1"></script><script src="hub.js?v=default-monthly-tab1"></script></html>
