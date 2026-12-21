@@ -14,6 +14,9 @@ jobs:
       - run: python track.py
         env:
           OA_KEY: ${{ secrets.OPENALEX_API_KEY }}
+      - run: python oxygen.py
+        env:
+          OA_KEY: ${{ secrets.OPENALEX_API_KEY }}
       - run: |
           git config user.name "Li-Rich Hub"
           git config user.email "github-actions[bot]@users.noreply.github.com"
