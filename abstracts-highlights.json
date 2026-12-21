@@ -159,5 +159,17 @@
   "10.1016/j.jelechem.2026.120581": {
     "text": "在不额外掺杂或包覆的对比实验中，900 °C 煅烧样品表现最优，0.1 C 首次放电为 242.5 mAh g⁻¹，1 C 循环 200 圈后保持 83.8%。作者把表现归因于有限的表面尖晶石化和富无机界面膜。",
     "url": "https://www.sciencedirect.com/science/article/pii/S1572665726007952"
+  },
+  "10.1016/j.jece.2026.126226": {
+    "text": "用抗坏血酸从退役 NCM111 中回收金属，再补锂补锰重制富锂层状正极。12 小时煅烧得到的样品在 0.1 C 下首次放电为 227.09 mAh g⁻¹，0.2 C 循环 100 圈后保持 87%。",
+    "url": "https://www.sciencedirect.com/science/article/abs/pii/S2213343726052024"
+  },
+  "10.1016/j.jallcom.2026.192595": {
+    "text": "对比不同镍锰比的富锂正极发现，镍锰比升高会减少 Li₂MnO₃ 相；比例过高又会加剧锂镍混排并产生含锂杂质。因此提高镍比例并不等于全面改善结构。",
+    "url": "https://www.sciencedirect.com/science/article/abs/pii/S092583882606665X"
+  },
+  "10.1016/j.cej.2026.184000": {
+    "text": "这篇综述将倍率瓶颈按传输路径拆开：除体相扩散，还要看脱溶剂化、界面膜传输、界面电荷转移和近表面结构。作者据此比较掺杂、包覆与电解液等改进策略。",
+    "url": "https://www.sciencedirect.com/science/article/abs/pii/S1385894726114703"
   }
 }
