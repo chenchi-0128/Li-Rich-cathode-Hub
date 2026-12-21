@@ -1,7 +1,7 @@
 const $=id=>document.getElementById(id), E=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),U=encodeURIComponent
 const repo='chenchi-0128/Li-Rich-cathode-Hub',gh='https://github.com/'+repo,raw='https://raw.githubusercontent.com/'+repo+'/main/'
 async function get(url){let r=await fetch(url);if(!r.ok)throw Error(r.status);return r.json()}
-const data=p=>location.hostname.endsWith('github.io')?get(raw+p).catch(()=>get(p)):get(p)
+const data=p=>location.hostname.endsWith('github.io')?get(raw+p+'?v='+Math.floor(Date.now()/300000)).catch(()=>get(p)):get(p)
 const norm=s=>String(s||'').normalize('NFKD').toLowerCase().replace(/[^a-z0-9一-龥]/g,'')
 const load=k=>JSON.parse(localStorage.getItem('li-'+k)||'{}'),save=(k,v)=>localStorage.setItem('li-'+k,JSON.stringify(v))
 let fav=load('fav'),follow=load('follow'),checks=load('checks'),custom=load('custom'),mode=1,selected='',limit=12,asc=false,rows=[],results=[],J,P,curated,oa=false,co='',state='',core=false
@@ -9,6 +9,10 @@ const modes=['每周更新','文献整理','知名研究人员','我的收藏','
 const names=x=>Array.isArray(x.authors)?x.authors:String(x.authors||'').split(/[,;；]/).map(s=>s.trim())
 const button=(txt,fn,on=false)=>'<button class="'+(on?'on':'')+'" onclick="'+fn+'">'+E(txt)+'</button>'
 function link(url,label){return /^https:\/\//.test(url)?'<a target="_blank" rel="noopener noreferrer" href="'+E(url)+'">'+E(label)+' ↗</a>':''}
+function pdfLinks(x){
+ let pmc=x.pdf?.match(/PMC\d+/)?.[0]
+ return (pmc?link('https://pmc.ncbi.nlm.nih.gov/articles/'+pmc+'/','PMC 全文')+' ':'')+link(x.pdf,'PDF')
+}
 function popup(html){$('body').innerHTML=html;if(!$('modal').open)$('modal').showModal()}
 function identity(x,p){
  const [unit,label,en,aff,aid,orcid]=p
@@ -55,24 +59,25 @@ function render(){
  $('info').textContent=(week?start+' 至 '+today+' · 已配置 '+J.length+' 本 · ':person?selected+' · 单位及标识为匹配线索 · 已核 '+results.filter(x=>match(x).status==='已核').length+' 篇 · ':admin?'仅仓库所有者可在 GitHub 发布 · ': '按期刊浏览 · ') + results.length+' 条结果'
  $('list').innerHTML=results.slice(0,limit).map((x,i)=>{
  let a=person&&match(x)
- return '<article><div class="row"><span class="tag">'+E(x.journal)+'</span><small>'+E(x.date)+' · 引用 '+(x.cites??'—')+' · 相关度 '+x.score+'</small>'+(x.picked?'◆ 精选':'')+'</div><h3>'+E(x.title)+'</h3>'+E(x.zh||'')+'<p>'+E(names(x).join(', '))+'</p>'+(a?'<p>第 '+(a.i+1)+' / '+names(x).length+' 位 · '+E(a.status)+' '+E(a.ids)+(peers(x)?' · 共同署名候选 '+E(peers(x)):'')+'</p>'+button('确认','review('+i+',1)')+button('排除','review('+i+',2)')+button('待核','review('+i+',0)'):'')+'<div class="row">'+button('摘要与题录','detail('+i+')')+link('https://doi.org/'+x.doi,'原文')+link(x.pdf,'PDF')+button(fav[x.doi]?'★ 已收藏':'☆ 收藏','mark('+i+')',fav[x.doi])+(admin?button(x.picked?'编辑':'收录','edit('+i+')'):'')+'</div></article>'}).join('')+(results.length>limit?button('加载更多','limit+=12;render()'):results.length?'':'<div class="panel">暂无匹配论文。可切换期刊、清空搜索或查看完整文献库。</div>')
+ return '<article><div class="row"><span class="tag">'+E(x.journal)+'</span><small>'+E(x.date)+' · 引用 '+(x.cites??'—')+' · 相关度 '+x.score+'</small>'+(x.picked?'◆ 精选':'')+'</div><h3>'+E(x.title)+'</h3>'+E(x.zh||x.mt||'')+'<p>'+E(names(x).join(', '))+'</p>'+(a?'<p>第 '+(a.i+1)+' / '+names(x).length+' 位 · '+E(a.status)+' '+E(a.ids)+(peers(x)?' · 共同署名候选 '+E(peers(x)):'')+'</p>'+button('确认','review('+i+',1)')+button('排除','review('+i+',2)')+button('待核','review('+i+',0)'):'')+'<div class="row">'+button('摘要与题录','detail('+i+')')+link('https://doi.org/'+x.doi,'原文')+pdfLinks(x)+button(fav[x.doi]?'★ 已收藏':'☆ 收藏','mark('+i+')',fav[x.doi])+(admin?button(x.picked?'编辑':'收录','edit('+i+')'):'')+'</div></article>'}).join('')+(results.length>limit?button('加载更多','limit+=12;render()'):results.length?'':'<div class="panel">暂无匹配论文。可切换期刊、清空搜索或查看完整文献库。</div>')
 }
 let active
 function plain(s){return String(s||'').replace(/<[^>]*>/g,'')}
 async function cross(d){return (await get('https://api.crossref.org/works/'+U(d))).message}
 async function detail(i){
  let x=active=results[i]
- popup('<h3>'+E(x.title)+'</h3><div>'+E(x.zh)+'</div><p>'+E(names(x).join(', '))+'</p>'+link('https://doi.org/'+x.doi,x.doi)+' · '+E(x.source)+' · '+E(x.date)+' · '+E(x.journal)+' · 引用 '+(x.cites??'—')+' '+link(x.pdf,'PDF')+'<p>'+E(x.note)+'</p><div id="abs">读取摘要中…</div>')
+ popup('<h3>'+E(x.title)+'</h3><div>'+E(x.zh)+'</div><p>'+E(names(x).join(', '))+'</p>'+link('https://doi.org/'+x.doi,x.doi)+' · '+E(x.source)+' · '+E(x.date)+' · '+E(x.journal)+' · 引用 '+(x.cites??'—')+' '+pdfLinks(x)+'<p>'+E(x.note)+'</p><div id="abs">读取摘要中…</div>')
  let s=x.abstract
  if(!s)try{s=plain((await get('https://www.ebi.ac.uk/europepmc/webservices/rest/search?resultType=core&format=json&query='+U('DOI:"'+x.doi+'"'))).resultList.result[0]?.abstractText)}catch{}
  if(!s)try{s=plain((await cross(x.doi)).abstract)}catch{}
+ if(!s)try{const inv=(await get('https://api.openalex.org/works/https://doi.org/'+x.doi)).abstract_inverted_index||{};s=Object.entries(inv).flatMap(([w,pos])=>pos.map(i=>[i,w])).sort((a,b)=>a[0]-b[0]).map(a=>a[1]).join(' ')}catch{}
  if(active!==x||!$('abs'))return
- x.abstract=s||''
+ x.abstract=s||'';x.key+=norm(x.abstract)
  $('abs').innerHTML='<p>'+E(s||'来源暂未提供可读摘要，请查看原文。')+'</p><p>'+E(x.zhAbstract)+'</p><div id="translation"></div>'+button('中文机译','translatePaper()')+' '+link('https://translate.google.com/?sl=en&tl=zh-CN&op=translate&text='+U((x.title+'\n'+x.abstract).slice(0,4800)),'外部机译')
 }
 async function translatePaper(){
  let x=active,el=$('translation')
- try{el.textContent='正在准备本机翻译…';let t=await Translator.create({sourceLanguage:'en',targetLanguage:'zh'});let a=await t.translate(x.title),b=x.abstract?await t.translate(x.abstract):'';x.mt=a;x.mtAbs=b;el.textContent='机译 · '+a+' '+b;t.destroy()}catch{el.textContent='当前浏览器未启用本机翻译，可点击外部机译。'}
+ try{el.textContent='正在准备本机翻译…';let t=await Translator.create({sourceLanguage:'en',targetLanguage:'zh'});let a=await t.translate(x.title),b=x.abstract?await t.translate(x.abstract):'';x.mt=a;x.mtAbs=b;x.key+=norm(a+b);el.textContent='机译 · '+a+' '+b;t.destroy()}catch{el.textContent='当前浏览器未启用本机翻译，可点击外部机译。'}
 }
 const fields={doi:'DOI',title:'英文题名',zh:'中文题名',authors:'完整作者（英文逗号分隔）',journal:'期刊',date:'发表日期 YYYY-MM-DD',pdf:'开放 PDF（HTTPS）',tags:'关键词',abstract:'英文摘要',zhAbstract:'中文摘要',note:'公开导读'}
 function edit(i){
