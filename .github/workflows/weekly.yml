@@ -1,7 +1,7 @@
-name: Weekly literature
+name: Monthly literature
 on:
   schedule:
-    - cron: '17 1 * * 1'
+    - cron: '17 1 1 * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -12,10 +12,11 @@ jobs:
       - uses: actions/checkout@v4
       - env:
           GH_TOKEN: ${{ github.token }}
+          TZ: Asia/Shanghai
         run: |
           set -eu
-          day=$(date -u +%F)
-          jq -r --arg start "$(date -u -d '7 days ago' +%F)" --arg end "$day" '.[] | select(.added >= $start and .added < $end) | "- [\(.title)](https://doi.org/\(.doi))"' papers.json > digest.md
-          if [ -s digest.md ]; then
-            gh release create "weekly-$day" --title "富锂锰基文献周报 · $day" --notes-file digest.md
+          period=$(date -d "$(date +%Y-%m-01) -1 day" +%Y-%m)
+          python monthly.py "$period"
+          if [ -s digest.md ] && ! gh release view "monthly-$period" >/dev/null 2>&1; then
+            gh release create "monthly-$period" --title "富锂锰基文献月报 · $period" --notes-file digest.md
           fi
