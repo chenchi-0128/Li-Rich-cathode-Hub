@@ -166,7 +166,7 @@ function render(){
  $('info').textContent=(week?start+' 至 '+today+'（北京时间） · 已配置 '+W.length+' 本 · ':person?selected+' · 单位及标识为匹配线索 · 已核 '+results.filter(x=>match(x).status==='已核').length+' 篇 · ':admin?'仅仓库所有者可在 GitHub 发布 · ': '按期刊浏览'+(activeTopic?' · '+LiteratureTopics.labels[activeTopic]:'')+(from||to?' · '+(from&&to?from+'–'+to:from?from+' 年起':to+' 年及以前'):'')+' · ') + results.length+' 条结果'
  $('list').innerHTML=results.slice(0,limit).map((x,i)=>{
  let a=person&&match(x)
- return '<article><div class="row"><span class="tag">'+E(x.journal)+'</span><small>'+E(x.date)+' · 引用 '+(x.cites??'—')+' · 相关度 '+x.score+'</small>'+(x.via?'<span class="tag">'+E(x.via)+'</span>':'')+(archive?'<span class="tag topic-pill">'+E(LiteratureTopics.labels[x.topic])+'</span>':'')+(x.picked?'◆ 精选':'')+'</div><h3>'+E(x.title)+'</h3>'+titleLine(x)+'<p>'+E(names(x).join(', '))+'</p>'+(a?'<p>'+E(a.positions||('第 '+(a.i+1)+' / '+names(x).length+' 位'))+' · '+E(a.status)+' '+E(a.ids)+(peers(x)?' · 共同署名候选 '+E(peers(x)):'')+'</p>'+button('确认','review('+i+',1)')+button('排除','review('+i+',2)')+button('待核','review('+i+',0)'):'')+'<div class="row">'+button('摘要与题录','detail('+i+')')+link('https://doi.org/'+x.doi,'原文')+pdfLinks(x)+supplementalLinks(x)+button(fav[x.doi]?'★ 已收藏':'☆ 收藏','mark('+i+')',fav[x.doi])+'</div></article>'}).join('')+(results.length>limit?button('加载更多','limit+=12;render()'):results.length?'':reversed?'<div class="panel">请先调整年份范围。</div>':'<div class="panel">暂无匹配论文。可放宽筛选条件后再试。</div>')
+ return '<article><div class="row"><span class="tag">'+E(x.journal)+'</span><small>'+E(x.date)+' · 引用 '+(x.cites??'—')+' · 相关度 '+x.score+'</small>'+(x.via?'<span class="tag">'+E(x.via)+'</span>':'')+(archive?'<span class="tag topic-pill">'+E(LiteratureTopics.labels[x.topic])+'</span>':'')+(x.picked?'◆ 精选':'')+'</div><h3>'+E(x.title)+'</h3>'+titleLine(x)+'<p>'+E(names(x).join(', '))+'</p>'+inlineAbstract(x)+(a?'<p>'+E(a.positions||('第 '+(a.i+1)+' / '+names(x).length+' 位'))+' · '+E(a.status)+' '+E(a.ids)+(peers(x)?' · 共同署名候选 '+E(peers(x)):'')+'</p>'+button('确认','review('+i+',1)')+button('排除','review('+i+',2)')+button('待核','review('+i+',0)'):'')+'<div class="row">'+button('题录与附件','detail('+i+')')+link('https://doi.org/'+x.doi,'原文')+pdfLinks(x)+supplementalLinks(x)+button(fav[x.doi]?'★ 已收藏':'☆ 收藏','mark('+i+')',fav[x.doi])+'</div></article>'}).join('')+(results.length>limit?button('加载更多','limit+=12;render()'):results.length?'':reversed?'<div class="panel">请先调整年份范围。</div>':'<div class="panel">暂无匹配论文。可放宽筛选条件后再试。</div>')
 }
 let active
 function plain(s){return String(s||'').replace(/<[^>]*>/g,'')}
@@ -184,6 +184,10 @@ function translatedAbstract(x){
  if(!zh)return ''
  const t=x.abstractTranslation
  return '<p>'+E(zh)+'</p>'+(t?'<small>'+E(t.method)+' · '+link(t.url,'来源')+' '+link(t.license?.replace(/^http:/,'https:'),'许可')+'</small>':x.mtAbs?'<small>浏览器机译，待人工核对</small>':'')
+}
+function inlineAbstract(x){
+ const ready=x.zhAbstract||x.mtAbs
+ return '<div class="card-abstract'+(ready?'':' is-pending')+'"><h4>中文摘要</h4>'+(translatedAbstract(x)||pendingAbstract(x))+'</div>'
 }
 function pendingAbstract(x){
  return '<p>'+(x.abstractFound?'已核实原摘要，中文译文待更新。':x.abstractChecked?'暂未找到可核实的原摘要，不生成译文。':'中文摘要待核实。')+'</p>'
@@ -230,7 +234,7 @@ async function loadOxygen(){
 }
 let missing=false
 async function init(){
- let [config,manual,updates,status,baseTitles,scopeTitles,electrolyteTopics,supplements,abstractTranslations,abstractState,...parts]=await Promise.all([get('config.json'),data('papers.json'),data('updates.json'),data('status.json'),data('titles.json').catch(()=>null),get('titles-expanded.json?v=electrolyte1').catch(()=>null),get('electrolyte-topics.json?v=electrolyte1').catch(()=>({})),get('supplements.json?v=si2').catch(()=>({})),get('abstracts-zh.json?v=abstract3').catch(()=>({})),get('abstracts-status.json?v=cn1').catch(()=>({})),...Array.from({length:9},(_,i)=>get('part'+i+'.json'))])
+ let [config,manual,updates,status,baseTitles,scopeTitles,electrolyteTopics,supplements,abstractTranslations,abstractState,...parts]=await Promise.all([get('config.json'),data('papers.json'),data('updates.json'),data('status.json'),data('titles.json').catch(()=>null),get('titles-expanded.json?v=electrolyte1').catch(()=>null),get('electrolyte-topics.json?v=electrolyte1').catch(()=>({})),get('supplements.json?v=si2').catch(()=>({})),get('abstracts-zh.json?v=abstract4').catch(()=>({})),get('abstracts-status.json?v=cn1').catch(()=>({})),...Array.from({length:9},(_,i)=>get('part'+i+'.json'))])
  const translated=baseTitles||scopeTitles?Object.assign(Object.create(null),baseTitles,scopeTitles):null
  J=config.journals;W=config.weekly;P=combine(mergePeople(config.people));curated=manual
  let [flags,...additions]=await loadOxygen();parts.push(...additions);let map=new Map(),titles=new Set()
