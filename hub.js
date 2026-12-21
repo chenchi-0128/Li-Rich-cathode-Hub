@@ -150,14 +150,20 @@ function render(){
  let counts=P.map(([unit,label,en])=>[en,(follow[en]?'★ ':'')+(unit?unit+' · ':'')+label,pool.filter(x=>x.matches[en]&&x.matches[en].status!=='排除').length])
  counts.sort((a,b)=>(!!follow[b[0]]-!!follow[a[0]])||b[2]-a[2]);if(!selected)selected=counts[0][0];items=counts
  }else{
- let j=[...J,...Array.from(new Set(pool.map(x=>x.journal).filter(j=>!J.includes(j)))).sort()]
- items=[['','全部期刊',pool.length],...(week?W:j).map(k=>[k,k||'未知',pool.filter(x=>x.journal===k).length])]
+ const matchingJournals=pool.filter(x=>(archive||terms.every(t=>x.key.includes(t)))&&(!oa||x.pdf))
+ const counts=new Map()
+ for(const x of matchingJournals)counts.set(x.journal,(counts.get(x.journal)||0)+1)
+ const journalOrder=week?W:[...J,...[...counts.keys()].filter(j=>!J.includes(j)).sort()]
+ const positive=journalOrder.filter(k=>counts.has(k)).map(k=>[k,k||'未知',counts.get(k)])
+ if(selected&&!positive.some(([k])=>k===selected))selected=''
+ items=week?positive:positive.length?[['','全部期刊',matchingJournals.length],...positive]:[]
  }
- if(week)items=items.filter(([v,,n])=>v&&n>0)
- $('layout').style.display=week?'block':''
+ const hasSide=items.length>0
+ $('side').hidden=!hasSide
+ $('layout').style.display=week||!hasSide?'block':''
  $('side').style.cssText=week?'position:static;max-height:none;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0;background:none;border:none':''
- let max=Math.max(1,...items.slice(person?0:1).map(a=>a[2]))
- $('side').innerHTML=week?(items.length?'<small>近 30 天有更新</small>'+items.map(([v,t,n],i)=>'<button style="width:auto;margin:0;border:1px solid #d5dfe3" class="'+(selected===v?'on':'')+'" onclick="choose('+i+')">'+E(t)+' · '+n+'</button>').join('')+(selected?button('清除筛选','selected=String();render()'):''):''):'<small>'+(person?'关注优先 · 按候选篇数推荐':'期刊分布 · '+items.length+' 项')+'</small>'+items.map(([v,t,n],i)=>'<button class="'+(selected===v?'on':'')+'" onclick="choose('+i+')"><b>'+n+'</b>'+E(t)+'<i style="width:'+Math.min(100,n*100/max)+'%"></i></button>').join('')
+ let max=Math.max(1,...items.slice(person||week?0:1).map(a=>a[2]))
+ $('side').innerHTML=!hasSide?'':week?'<small>近 30 天有更新</small>'+items.map(([v,t,n],i)=>'<button style="width:auto;margin:0;border:1px solid #d5dfe3" class="'+(selected===v?'on':'')+'" onclick="choose('+i+')">'+E(t)+' · '+n+'</button>').join('')+(selected?button('清除筛选','selected=String();render()'):''):'<small>'+(person?'关注优先 · 按候选篇数推荐':'期刊分布 · '+(items.length-1)+' 项')+'</small>'+items.map(([v,t,n],i)=>'<button class="'+(selected===v?'on':'')+'" onclick="choose('+i+')"><b>'+n+'</b>'+E(t)+'<i style="width:'+Math.min(100,n*100/max)+'%"></i></button>').join('')
  const select=(k,options,v)=>'<select onchange="'+k+'=this.value;limit=12;render()">'+options.map(([a,b])=>'<option value="'+E(a)+'" '+(a===v?'selected':'')+'>'+E(b)+'</option>').join('')+'</select>'
  const actionTools=(person?button(follow[selected]?'已关注':'＋ 关注','watch()',follow[selected])+button('添加学者','addPerson()')+select('co',[['','共同署名不限'],...(groups.some(g=>g[0]===selected)?[['both','组内两人共同署名']]:[]),...P.filter(p=>p[2]!==selected).map(p=>[p[2],p[1]])],co)+select('state',[['','全部候选'],...['待核','标识匹配','单位匹配','已核','排除'].map(k=>[k,k])],state):'')
  $('tools').innerHTML=actionTools;$('tools').hidden=!actionTools
