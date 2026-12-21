@@ -60,7 +60,7 @@ function matchTeam(x,p){
 function index(){
  for(let x of rows){x.matches={};for(let p of P){let a=p.team?matchTeam(x,p):identity(x,p);if(a){x.matches[p[2]]=a;if(!x.indexed)x.key+=norm(p.team?p.team.filter(m=>identity(x,m)).map(m=>m[1]).join(' '):p[1])}}x.indexed=true}
 }
-function change(m){if(m===4)return;mode=m;oxy=0;selected='';co='';state='';oa=false;$('q').value='';limit=12;render();scrollTo(0,0)}
+function change(m){if(m===4)return;mode=m;oxy=0;selected='';co='';state='';oa=false;$('q').value=appliedQuery='';limit=12;render();scrollTo(0,0)}
 function choose(i){co='';selected=mode===0&&selected===items[i][0]?'':items[i][0];limit=12;render()}
 function mark(i){let d=results[i].doi;fav[d]=!fav[d];save('fav',fav);render()}
 function watch(){follow[selected]=!follow[selected];save('follow',follow);render()}
@@ -91,10 +91,10 @@ function addPerson(){
  const existing=samePerson(P,n)
  if(!existing){custom[n]=['自选',n,n,''];save('custom',custom);P.push(custom[n]);index()}
  selected=existing?existing[2]:n;follow[selected]=true;save('follow',follow)
- co=state='';oa=false;$('q').value='';limit=12;render()
+ co=state='';oa=false;$('q').value=appliedQuery='';limit=12;render()
 }
 function peers(x){return P.filter(p=>p[2]!==selected&&x.matches[p[2]]&&x.matches[p[2]].status!=='排除').map(p=>p[1]).join('、')}
-let items=[],oxy=0,activeTopic=''
+let items=[],oxy=0,activeTopic='',appliedQuery=''
 const paperYear=x=>Number(String(x.date??'').match(/^(\d{4})(?:-|$)/)?.[1]||String(x.year??'').match(/^\d{4}$/)?.[0]||0)
 function initYearFilters(){
  const dated=rows.map(paperYear).filter(y=>y>0)
@@ -106,7 +106,7 @@ function initYearFilters(){
   $(id).onchange=onFilter
  }
  $('clear-years').onclick=()=>setYearRange('','')
- $('search-form').onsubmit=e=>{e.preventDefault();onFilter()}
+ $('search-form').onsubmit=e=>{e.preventDefault();appliedQuery=$('q').value.trim();onFilter()}
 }
 function setYearRange(from,to){
  $('year-from').value=from;$('year-to').value=to;limit=12;render()
@@ -118,8 +118,8 @@ function chooseTopic(topic){
 function render(){
  let week=mode===0,archive=mode===1,person=mode===2,admin=false
  const from=archive?Number($('year-from').value):0,to=archive?Number($('year-to').value):0
- const reversed=!!(from&&to&&from>to),core=from===2000&&to===2026
- const terms=$('q').value.trim().split(/\s+/).map(norm).filter(Boolean)
+ const reversed=!!(from&&to&&from>to)
+ const terms=appliedQuery.split(/\s+/).map(norm).filter(Boolean)
  $('year-filters').hidden=!archive
  $('topic-filters').hidden=!archive
  $('year-error').hidden=!reversed
@@ -159,7 +159,7 @@ function render(){
  let max=Math.max(1,...items.slice(person?0:1).map(a=>a[2]))
  $('side').innerHTML=week?(items.length?'<small>近 30 天有更新</small>'+items.map(([v,t,n],i)=>'<button style="width:auto;margin:0;border:1px solid #d5dfe3" class="'+(selected===v?'on':'')+'" onclick="choose('+i+')">'+E(t)+' · '+n+'</button>').join('')+(selected?button('清除筛选','selected=String();render()'):''):''):'<small>'+(person?'关注优先 · 按候选篇数推荐':'期刊分布 · '+items.length+' 项')+'</small>'+items.map(([v,t,n],i)=>'<button class="'+(selected===v?'on':'')+'" onclick="choose('+i+')"><b>'+n+'</b>'+E(t)+'<i style="width:'+Math.min(100,n*100/max)+'%"></i></button>').join('')
  const select=(k,options,v)=>'<select onchange="'+k+'=this.value;limit=12;render()">'+options.map(([a,b])=>'<option value="'+E(a)+'" '+(a===v?'selected':'')+'>'+E(b)+'</option>').join('')+'</select>'
- const actionTools=(archive?button('富锂扩展','oxy=oxy===4?0:4;selected=String();limit=12;render()',oxy===4):'')+(person?button(follow[selected]?'已关注':'＋ 关注','watch()',follow[selected])+button('添加学者','addPerson()')+select('co',[['','共同署名不限'],...(groups.some(g=>g[0]===selected)?[['both','组内两人共同署名']]:[]),...P.filter(p=>p[2]!==selected).map(p=>[p[2],p[1]])],co)+select('state',[['','全部候选'],...['待核','标识匹配','单位匹配','已核','排除'].map(k=>[k,k])],state):archive?button('2000–2026',core?'setYearRange(String(),String())':'setYearRange(2000,2026)',core):'')
+ const actionTools=(person?button(follow[selected]?'已关注':'＋ 关注','watch()',follow[selected])+button('添加学者','addPerson()')+select('co',[['','共同署名不限'],...(groups.some(g=>g[0]===selected)?[['both','组内两人共同署名']]:[]),...P.filter(p=>p[2]!==selected).map(p=>[p[2],p[1]])],co)+select('state',[['','全部候选'],...['待核','标识匹配','单位匹配','已核','排除'].map(k=>[k,k])],state):'')
  $('tools').innerHTML=actionTools;$('tools').hidden=!actionTools
  let k=$('sort').value
  results=pool.filter(x=>(person?match(x)&&(state?match(x).status===state:match(x).status!=='排除')&&(!co||co==='both'&&match(x).both||x.matches[co]&&x.matches[co].status!=='排除'):!selected||x.journal===selected)&&(!oa||x.pdf)&&(archive||terms.every(t=>x.key.includes(t))))
@@ -250,7 +250,7 @@ async function init(){
  initYearFilters()
  const params=new URLSearchParams(location.search);const requestedTopic=params.get('topic');if(Object.hasOwn(LiteratureTopics.labels,requestedTopic))activeTopic=requestedTopic;
  mode=params.has('q')||params.has('topic')||params.get('scope')==='all'||['#oxygen','#body'].includes(location.hash)?1:0;
- $('q').value=params.get('q')||'';$('q').oninput=()=>{limit=12;render()};$('sort').onchange=render;$('dir').onclick=()=>{asc=!asc;$('dir').textContent=asc?'升序 ↑':'降序 ↓';render()};if(location.hash==='#oxygen'){oxy=1;render()}else if(location.hash==='#body'){oxy=2;render()}else if(['#month','#week'].includes(location.hash))change(0);else if(location.hash==='#authors')change(2);else render()
+ $('q').value=params.get('q')||'';appliedQuery=$('q').value.trim();$('sort').onchange=render;$('dir').onclick=()=>{asc=!asc;$('dir').textContent=asc?'升序 ↑':'降序 ↓';render()};if(location.hash==='#oxygen'){oxy=1;render()}else if(location.hash==='#body'){oxy=2;render()}else if(['#month','#week'].includes(location.hash))change(0);else if(location.hash==='#authors')change(2);else render()
 }
 let W
 init().catch(e=>{$('list').textContent='索引读取失败，请刷新重试。'+e;console.error(e)})
