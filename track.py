@@ -5,7 +5,7 @@ J=cfg['journals']
 def clean(s):return html.unescape(re.sub('<[^>]+>','',s or '')).strip()
 def norm(s):return re.sub(r'[^a-z0-9]','',ud.normalize('NFKD',s.lower()))
 def venue(s):
- s=re.sub(r' \(.*','',s)
+ s=re.sub(r' \(.*','',s or '')
  if s=='Angewandte Chemie':return J[11]
  return next((j for j in J if norm(j)==norm(s)),s)
 def get(u,xml=False):
@@ -27,16 +27,21 @@ def score(s):
  rich=bool(re.search(r'(?:li|lithium)[ ‐‑–-]*(?:rich|excess)|excess lithium|li2mno3|li1[.]2(?:ni|mn|co)|lrm[o]?',s))
  mn=bool(re.search('manganese|mn',s))
  red=bool(re.search('(oxygen|anionic) redox',s))
- return 5*rich+2*mn+red+('layered' in s)+('cathode' in s) if rich or (red and mn and 'lithium' in s) else 0
+ return 5*rich+2*mn+red+('layered' in s)+('cathode' in s) if rich else (5 if red and mn and 'lithium' in s and 'cathode' in s else 0)
 rows={};titles={}
 def add(y,abstract='',full=''):
  d=y['doi'].lower().strip()
  if not d.startswith('10.') or not y['title']:return
+ y['title']=clean(y['title'])
+ if not y['title'] or not y.get('date'):return
  y['doi']=d;y['journal']=venue(y['journal'])
  key=norm(y['title'])
  s=score(y['title']+' '+clean(abstract))
- if not s and full:s=score(clean(full));y['via']='全文命中，待核'
- if not s:return
+ if not s and full:
+  text=clean(full)
+  if len(re.findall(r'(?:Li|lithium).rich|Li2MnO3',text,re.I))>=4:s=score(text);y['via']='全文命中，待核'
+ if s<5:return
+ if not score(y['title']) and (s<8 or re.search(r'ni.rich|lifepo4|sodium.ion|sulfur battery',y['title'],re.I)):return
  y['score']=s+score(y['title'])
  if key in titles and titles[key]!=d:return
  titles[key]=d
@@ -49,7 +54,9 @@ def add(y,abstract='',full=''):
 def ingest(x,full=False):
  y=ep(x);body=''
  if full and y['pdf']:
-  try:body=get(root+x['pmcid']+'/fullTextXML',True).split('<back>')[0]
+  try:
+   try:body=get(root+x['pmcid']+'/fullTextXML',True).split('<back>')[0]
+   except Exception:body=get('https://pmc.ncbi.nlm.nih.gov/articles/'+x['pmcid']+'/',True).split('id="references"')[0]
   except Exception as e:print(e)
  add(y,x.get('abstractText'),body)
 root='https://www.ebi.ac.uk/europepmc/webservices/rest/'
@@ -70,9 +77,37 @@ def daily():
   elif source=='OpenAlex':
    args={'filter':'from_publication_date:'+start,'search':'('+' OR '.join('"'+s+'"' for s in terms)+') AND cathode','per_page':200}
    if os.getenv('OA_KEY'):args['api_key']=os.environ['OA_KEY']
-   for x in get('https://api.openalex.org/works?'+url.urlencode(args))['results']:
-    a=x['authorships'];loc=x.get('primary_location') or {}
-    add(dict(title=x['title'] or '',doi=(x['doi'] or '').split('doi.org/')[-1],authors=[v['author']['display_name'] or '?' for v in a],ids=[[v['author'].get('id'),v['author'].get('orcid')] for v in a],journal=(loc.get('source') or {}).get('display_name',''),date=x['publication_date'],cites=x['cited_by_count'],source=source,pdf=(x.get('best_oa_location') or {}).get('pdf_url') or ''),' '.join((x.get('abstract_inverted_index') or {}).keys()))
+   def harvest(opts):
+    cursor='*'
+    for page in range(25):
+     import time
+     for attempt in range(3):
+      try:
+       data=get('https://api.openalex.org/works?'+url.urlencode(dict(opts,cursor=cursor)))
+       break
+      except Exception:
+       if attempt==2:raise
+       time.sleep(3)
+     for x in data['results']:
+      a=x['authorships'];loc=x.get('primary_location') or {}
+      inv=x.get('abstract_inverted_index') or {}
+      abstract=' '.join(word for _,word in sorted((i,w) for w,positions in inv.items() for i in positions))
+      add(dict(title=x['title'] or '',doi=(x['doi'] or '').split('doi.org/')[-1],authors=[v['author']['display_name'] or '?' for v in a],ids=[[v['author'].get('id'),v['author'].get('orcid')] for v in a],journal=(loc.get('source') or {}).get('display_name') or '',date=x['publication_date'],cites=x['cited_by_count'],source=source,pdf=(x.get('best_oa_location') or {}).get('pdf_url') or ''),abstract)
+     cursor=data['meta'].get('next_cursor')
+     if not cursor or not data['results']:break
+   harvest(args)
+   ids=[p[4].split('/')[-1] for p in cfg['people'] if len(p)>4 and p[4]]
+   try:
+    harvest(dict(args,filter='author.id:'+'|'.join(ids)))
+   except Exception as e:print('::warning::Author group incomplete',type(e).__name__)
+   try:
+    for p in cfg['people']:
+     if len(p)>4 and p[4]:continue
+     try:
+      name=p[2]
+      harvest(dict(args,filter='raw_author_name.search:'+name))
+     except Exception as e:print('::warning::Author search incomplete',name,type(e).__name__)
+   except Exception as e:print('::warning::Author backfill incomplete',type(e).__name__)
   else:
    for term in terms:
     for x in get('https://api.crossref.org/works?'+url.urlencode({'query.bibliographic':term+' cathode','filter':'from-pub-date:'+start+',type:journal-article','rows':60}))['message']['items']:
