@@ -99,3 +99,5 @@ if __name__=='__main__':
  if not isfull:
   from rich_scope import run as expand_rich_scope
   expand_rich_scope()
+  from electrolyte_scope import run as expand_electrolytes
+  expand_electrolytes()

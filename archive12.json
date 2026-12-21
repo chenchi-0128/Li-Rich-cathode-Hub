@@ -1339,5 +1339,198 @@
     "via": "富锂扩展 · 富锂锰基正极 · 题名化学式",
     "tags": "扩展检索 富锂锰基正极 富锂 氧活性 氧氧化还原 anionic redox oxygen redox 锰基 manganese 材料化学式",
     "score": 11
+  },
+  {
+    "title": "Weakening Li-Ion Solvation via Steric Hindrance for Fast-Charging and Low-Temperature Performance of Li-Rich Mn-Based Cathodes",
+    "doi": "10.1021/acs.energyfuels.6c03033",
+    "authors": [
+      "Yuhao Ma",
+      "Lei Zhang",
+      "Minkang Jiang",
+      "Shihong Qing",
+      "Hongyu Liu",
+      "Hao Wang",
+      "Liping Wang"
+    ],
+    "ids": [
+      [
+        "https://openalex.org/A5144037437",
+        null
+      ],
+      [
+        "https://openalex.org/A5147085877",
+        null
+      ],
+      [
+        "https://openalex.org/A5147065559",
+        null
+      ],
+      [
+        "https://openalex.org/A5108983719",
+        null
+      ],
+      [
+        "https://openalex.org/A5144003850",
+        null
+      ],
+      [
+        "https://openalex.org/A5147016333",
+        null
+      ],
+      [
+        "https://openalex.org/A5100402262",
+        "https://orcid.org/0000-0002-6412-266X"
+      ]
+    ],
+    "date": "2026-08-13",
+    "journal": "Energy & Fuels",
+    "source": "OpenAlex",
+    "cites": 1,
+    "pdf": "",
+    "via": "富锂电解液 · 实验验证",
+    "tags": "扩展检索 富锂层状 富锂 锰基 manganese 富锂电解液 溶剂化",
+    "score": 13
+  },
+  {
+    "title": "Dual Additives to Stabilize the Electrode–Electrolyte Interface of Lithium-Rich Layered Cathodes for High-Energy Batteries",
+    "doi": "10.1021/acsaem.5c00262",
+    "authors": [
+      "Boyang Zhang",
+      "Xiaola Li",
+      "Ziyang Liang",
+      "Wenzhao Huang",
+      "Yuqing Liu",
+      "Chenyu Liu",
+      "Zhan Lin",
+      "Dong Luo"
+    ],
+    "ids": [
+      [
+        "https://openalex.org/A5100677417",
+        "https://orcid.org/0009-0003-5071-241X"
+      ],
+      [
+        "https://openalex.org/A5002955105",
+        "https://orcid.org/0009-0001-8030-3874"
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        "https://openalex.org/A5100315892",
+        null
+      ],
+      [
+        "https://openalex.org/A5100767521",
+        "https://orcid.org/0009-0005-8140-7359"
+      ],
+      [
+        "https://openalex.org/A5088721022",
+        "https://orcid.org/0000-0001-9559-3440"
+      ],
+      [
+        "https://openalex.org/A5058122261",
+        "https://orcid.org/0000-0001-5009-8198"
+      ],
+      [
+        "https://openalex.org/A5026776543",
+        "https://orcid.org/0000-0001-7538-5628"
+      ]
+    ],
+    "date": "2025-04-30",
+    "journal": "ACS Applied Energy Materials",
+    "source": "OpenAlex",
+    "cites": 2,
+    "pdf": "",
+    "via": "富锂电解液 · 实验验证",
+    "tags": "扩展检索 富锂正极 富锂 锰基 manganese 富锂电解液 添加剂",
+    "score": 13
+  },
+  {
+    "title": "Competitive Coordination of Solvent in Electrolyte to Stabilize Li-Rich Mn-Based Batteries",
+    "doi": "10.1021/acsenergylett.6c02523",
+    "authors": [
+      "Mengmin Jia",
+      "Canhui Wu",
+      "Lin Dong",
+      "Zhuangzhuang Zhang",
+      "Liang Wang",
+      "Lulu Chai",
+      "Li Su",
+      "Nana Shen",
+      "Bao Wang",
+      "Qian Li",
+      "Shaowang Yang",
+      "Dongmei Dai",
+      "Bao Li",
+      "Jun Ming"
+    ],
+    "ids": [
+      [
+        "https://openalex.org/A5022513578",
+        "https://orcid.org/0009-0009-7614-1196"
+      ],
+      [
+        "https://openalex.org/A5163002267",
+        null
+      ],
+      [
+        "https://openalex.org/A5100748805",
+        "https://orcid.org/0000-0002-8393-6669"
+      ],
+      [
+        "https://openalex.org/A5162992412",
+        null
+      ],
+      [
+        "https://openalex.org/A5163001626",
+        null
+      ],
+      [
+        "https://openalex.org/A5083331603",
+        "https://orcid.org/0009-0009-9392-2007"
+      ],
+      [
+        "https://openalex.org/A5147001138",
+        null
+      ],
+      [
+        "https://openalex.org/A5020429080",
+        null
+      ],
+      [
+        "https://openalex.org/A5137550863",
+        "https://orcid.org/0000-0003-0598-8452"
+      ],
+      [
+        "https://openalex.org/A5162962474",
+        null
+      ],
+      [
+        "https://openalex.org/A5144364813",
+        null
+      ],
+      [
+        "https://openalex.org/A5109688334",
+        null
+      ],
+      [
+        "https://openalex.org/A5162849314",
+        null
+      ],
+      [
+        "https://openalex.org/A5041276638",
+        "https://orcid.org/0000-0001-9561-5718"
+      ]
+    ],
+    "date": "2026-11-19",
+    "journal": "ACS Energy Letters",
+    "source": "OpenAlex",
+    "cites": 0,
+    "pdf": "",
+    "via": "富锂电解液 · 实验验证",
+    "tags": "扩展检索 富锂层状 富锂 锰基 manganese 层状氧化物 layered oxide 富锂电解液 溶剂化",
+    "score": 12
   }
 ]
