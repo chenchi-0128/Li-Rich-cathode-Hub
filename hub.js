@@ -173,12 +173,12 @@ $('export').onclick=()=>{
  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));a.download='Li-Rich.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
 async function loadOxygen(){
- const files=['flags.json',...Array.from({length:7},(_,i)=>'extra'+i+'.json'),...Array.from({length:13},(_,i)=>'archive'+i+'.json')]
- return Promise.all(files.map(async (p,i)=>{try{return await get(p)}catch{try{return await get(p+'?retry=1')}catch{missing=true;return i?[]:{}}}}))
+ const files=['flags.json',...Array.from({length:7},(_,i)=>'extra'+i+'.json'),...Array.from({length:12},(_,i)=>'archive'+i+'.json'),'archive12.json?v=li-formula2']
+ return Promise.all(files.map(async (p,i)=>{try{return await get(p)}catch{try{return await get(p+(p.includes('?')?'&':'?')+'retry=1')}catch{missing=true;return i?[]:{}}}}))
 }
 let missing=false
 async function init(){
- let [config,manual,updates,status,baseTitles,scopeTitles,...parts]=await Promise.all([get('config.json'),data('papers.json'),data('updates.json'),data('status.json'),data('titles.json').catch(()=>null),get('titles-expanded.json').catch(()=>null),...Array.from({length:9},(_,i)=>get('part'+i+'.json'))])
+ let [config,manual,updates,status,baseTitles,scopeTitles,...parts]=await Promise.all([get('config.json'),data('papers.json'),data('updates.json'),data('status.json'),data('titles.json').catch(()=>null),get('titles-expanded.json?v=li-formula2').catch(()=>null),...Array.from({length:9},(_,i)=>get('part'+i+'.json'))])
  const translated=baseTitles||scopeTitles?Object.assign(Object.create(null),baseTitles,scopeTitles):null
  J=config.journals;W=config.weekly;P=combine(mergePeople(config.people));curated=manual
  let [flags,...additions]=await loadOxygen();parts.push(...additions);let map=new Map(),titles=new Set()

@@ -18,6 +18,12 @@ class ScopeTest(unittest.TestCase):
                 flag=evidence(title)
                 self.assertIsNotNone(flag)
                 self.assertNotIn('待核',flag[0])
+    def test_electrolyte_paper_recognized_from_formula_only(self):
+        title=('Minimized Li<sup>+</sup> Coordinating Effect Enables 4.7 V-Class '
+               'Li <sub>1.2</sub> Mn <sub>0.53</sub> Ni <sub>0.20</sub> Co <sub>0.07</sub> O <sub>2</sub>-Li Batteries')
+        self.assertEqual(evidence(title),('富锂锰基正极','题名化学式'))
+        self.assertIsNone(evidence('Minimized Li+ coordination for Li||Cu batteries'))
+        self.assertIsNone(evidence('High-voltage LiNi0.8Mn0.1Co0.1O2-Li batteries'))
     def test_guardrails(self):
         for title in [
             'Interfacial Electronic Regulation Enables Reversible Oxygen Electrochemistry for Photo-Assisted Lithium-Oxygen Batteries',

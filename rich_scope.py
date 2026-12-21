@@ -28,6 +28,7 @@ MATERIALS = (
 )
 FORMULAS = (
     "Li2MnO3", "Li1.2Mn0.6Ni0.2O2", "Li1.2Ni0.2Mn0.6O2",
+    "Li1.2Mn0.53Ni0.20Co0.07O2", "Li1.2Mn0.53Ni0.2Co0.07O2",
     "Li1.2Ni0.13Co0.13Mn0.54O2", "Li1.2Mn0.54Ni0.13Co0.13O2",
     "Li1.2Mn0.54Co0.13Ni0.13O2", "Li1.2Ni0.13Mn0.54Co0.13O2",
     "Li1.2Mn0.4Ti0.4O2", "Li1.3Nb0.3Mn0.4O2",
@@ -53,6 +54,7 @@ BATTERY = (
     "lithium-ion battery", "lithium-ion batteries", "delithiation", "正极",
 )
 CROSS = (
+    "Li1.2Mn0.53Ni0.20Co0.07O2 lithium electrolyte coordinating batteries",
     "overstoichiometric lithium layered oxide cathode", "overlithiated layered oxide positive electrode",
     "lithium manganese rich layered oxide positive electrode", "Li2MnO3-like domain cathode",
     "Li1.2Mn0.6Ni0.2O2 layered cathode", "Li1.3Nb0.3Mn0.4O2 cathode",
@@ -62,6 +64,7 @@ CROSS = (
     "富锂锰基 正极 氧氧化还原",
 )
 OA = (
+    '("Li1.2Mn0.53Ni0.20Co0.07O2" OR "Li 1.2 Mn 0.53 Ni 0.20 Co 0.07 O 2") AND (battery OR batteries)',
     '"cation-disordered rocksalt" AND ("lithium-excess" OR oxyfluoride) AND cathode',
     '("lithium and manganese rich" OR overlithiated OR overstoichiometric) AND cathode',
     '("non-bonding oxygen" OR "ligand holes" OR "oxygen-redox electrochemistry") AND (cathode OR delithiation)',
@@ -109,6 +112,11 @@ def evidence(title, abstract='', body_hit=False):
         return None
     if re.search(r'^(?:erratum|retraction|retracted|correction to|corrigendum)\b',t):
         return None
+    # A Mn-containing, Li-overstoichiometric oxide in a battery title is
+    # positive-electrode evidence even if the title focuses on the electrolyte.
+    compact=re.sub(r'\s+','',t)
+    if BAT.search(t) and FORM.search(t) and re.search(r'li1\.[1-9]\d*(?:\[)?(?:mn|ni|co|fe|ti|nb|ru)[a-z0-9.\[\]x+-]{0,40}o2',compact) and re.search(r'li1\.[1-9]\d*[a-z0-9.\[\]x+-]{0,32}mn',compact):
+        return ('无序／部分有序岩盐' if DRX.search(t+' '+a) else '富锂锰基正极','题名化学式')
     for where,s in [('题名',t),('摘要',a)]:
         explicit=bool(RICH.search(s) or FORM.search(s))
         tightly_anchored=bool(CATHODE.search(s) or (LAYER.search(s) or DRX.search(s)) and BAT.search(s))
@@ -140,7 +148,7 @@ def ep_queries():
     mech=phrases('TITLE_ABS',MECHANISMS)
     return (
         (mats+' AND '+cath,False),
-        (phrases('TITLE_ABS',FORMULAS)+' AND '+cath,False),
+        (phrases('TITLE_ABS',FORMULAS)+' AND ('+cath+' OR TITLE_ABS:battery OR TITLE_ABS:batteries)',False),
         (fam+' AND '+mats+' AND '+cath,False),
         (fam+' AND '+mech+' AND '+cath,False),
         (phrases('BODY',MATERIALS[:13]+FORMULAS[:10])+' AND '+phrases('TITLE_ABS',FAMILIES+MECHANISMS[:8])+' AND '+cath,True),
