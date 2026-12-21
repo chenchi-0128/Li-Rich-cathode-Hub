@@ -5,7 +5,7 @@ const data=p=>location.hostname.endsWith('github.io')?get(raw+p+'?v='+Math.floor
 const norm=s=>String(s||'').normalize('NFKD').toLowerCase().replace(/[^a-z0-9一-龥]/g,'')
 const load=k=>JSON.parse(localStorage.getItem('li-'+k)||'{}'),save=(k,v)=>localStorage.setItem('li-'+k,JSON.stringify(v))
 let fav=load('fav'),follow=load('follow'),checks=load('checks'),custom=load('custom'),mode=1,selected='',limit=12,asc=false,rows=[],results=[],J,P,curated,oa=false,co='',state=''
-const modes=['每月更新','文献整理','知名研究人员','我的收藏','管理工作台']
+const modes=['最新文献','文献整理','知名研究人员','我的收藏','管理工作台']
 const aiLabel='AI 译稿，待人工审校'
 const titleLine=x=>x.zh?'<div class="zh-title">'+E(x.zh)+(x.zhSource?'<small> · '+E(x.zhSource)+'</small>':'')+'</div>':'<small>中文题名待补</small>'
 const names=x=>Array.isArray(x.authors)?x.authors:String(x.authors||'').split(/[,;；]/).map(s=>s.trim())
