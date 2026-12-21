@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id), E=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),U=encodeURIComponent
 const repo='chenchi-0128/Li-Rich-cathode-Hub',gh='https://github.com/'+repo,raw='https://raw.githubusercontent.com/'+repo+'/main/'
-async function get(url){let r=await fetch(url);if(!r.ok)throw Error(r.status);return r.json()}
+async function get(url){let r=await fetch(url,{signal:AbortSignal.timeout(url.startsWith(raw)?4500:18000)});if(!r.ok)throw Error(r.status);return r.json()}
 const data=p=>location.hostname.endsWith('github.io')?get(raw+p+'?v='+Math.floor(Date.now()/300000)).catch(()=>get(p)):get(p)
 const norm=s=>String(s||'').normalize('NFKD').toLowerCase().replace(/[^a-z0-9一-龥]/g,'')
 const load=k=>JSON.parse(localStorage.getItem('li-'+k)||'{}'),save=(k,v)=>localStorage.setItem('li-'+k,JSON.stringify(v))
