@@ -72,19 +72,25 @@
       "牛津大学",
       "Peter G. Bruce",
       "Peter Bruce",
-      "oxford"
+      "oxford",
+      "",
+      "0000-0001-6748-3084"
     ],
     [
       "阿贡国家实验室",
       "Tongchao Liu",
       "Tongchao Liu",
-      "argonne"
+      "argonne",
+      "https://openalex.org/A5112540635",
+      "0000-0002-6010-3891"
     ],
     [
       "剑桥大学",
       "Clare P. Grey",
       "Clare Grey",
-      "cambridge"
+      "cambridge",
+      "https://openalex.org/A5088159296",
+      "0000-0001-5572-192X"
     ],
     [
       "斯坦福大学",
@@ -96,7 +102,9 @@
       "加州大学伯克利分校",
       "Gerbrand Ceder",
       "Gerbrand Ceder",
-      "berkeley"
+      "berkeley",
+      "https://openalex.org/A5014983956",
+      "0000-0001-9275-3605"
     ],
     [
       "芝加哥大学",
@@ -108,13 +116,17 @@
       "首尔大学",
       "Kisuk Kang",
       "Kisuk Kang",
-      "seoul"
+      "seoul",
+      "https://openalex.org/A5073090248",
+      "0000-0002-8696-1886"
     ],
     [
       "劳伦斯伯克利国家实验室",
       "Wanli Yang",
       "Wanli Yang",
-      "berkeley"
+      "berkeley",
+      "https://openalex.org/A5043881785",
+      "0000-0003-0666-8063"
     ],
     [
       "阿贡国家实验室",
@@ -126,37 +138,49 @@
       "牛津大学",
       "Robert A. House",
       "Robert House",
-      "oxford"
+      "oxford",
+      "",
+      "0000-0002-7415-477X"
     ],
     [
       "香港城市大学",
       "刘奇",
       "Qi Liu",
-      "city university of hong kong"
+      "city university of hong kong",
+      "https://openalex.org/A5100453264",
+      "0000-0003-4879-1537"
     ],
     [
       "北京大学",
       "李彪 · 夏定国组",
       "Biao Li",
-      "peking"
+      "peking",
+      "https://openalex.org/A5100334865",
+      "0000-0002-3156-4381"
     ],
     [
       "北京大学",
       "夏定国",
       "Dingguo Xia",
-      "peking"
+      "peking",
+      "https://openalex.org/A5044728698",
+      "0000-0003-2191-236X"
     ],
     [
       "北京工业大学",
       "尉海军",
       "Haijun Yu",
-      "beijing university of technology"
+      "beijing university of technology",
+      "https://openalex.org/A5064261325",
+      "0000-0003-0204-9943"
     ],
     [
       "清华大学化工系",
       "张强",
       "Qiang Zhang",
-      "tsinghua"
+      "tsinghua",
+      "https://openalex.org/A5100381911",
+      "0000-0002-3929-1541"
     ],
     [
       "北京大学",
@@ -168,61 +192,81 @@
       "中科院物理所",
       "禹习谦",
       "Xiqian Yu",
-      "institute of physics"
+      "institute of physics",
+      "https://openalex.org/A5078398325",
+      "0000-0001-8513-518X"
     ],
     [
       "北京大学深圳研究生院",
       "肖荫果",
       "Yinguo Xiao",
-      "peking"
+      "peking",
+      "https://openalex.org/A5010650456",
+      "0000-0001-9306-908X"
     ],
     [
       "厦门大学",
       "谢清水 · 彭栋梁组",
       "Qingshui Xie",
-      "xiamen"
+      "xiamen",
+      "https://openalex.org/A5021458321",
+      "0000-0003-2105-6962"
     ],
     [
       "厦门大学",
       "彭栋梁",
       "Dongliang Peng",
-      "xiamen"
+      "xiamen",
+      "https://openalex.org/A5069483701",
+      "0000-0003-4155-4766"
     ],
     [
       "中科院化学所",
       "郭玉国",
       "Yuguo Guo",
-      "institute of chemistry"
+      "institute of chemistry",
+      "https://openalex.org/A5070372567",
+      "0000-0003-0322-8476"
     ],
     [
       "中科院宁波材料所",
       "邱报 · 刘兆平组",
       "Bao Qiu",
-      "ningbo"
+      "ningbo",
+      "https://openalex.org/A5112235191",
+      "0000-0002-7505-6135"
     ],
     [
       "中科院宁波材料所",
       "刘兆平",
       "Zhaoping Liu",
-      "ningbo"
+      "ningbo",
+      "https://openalex.org/A5165755793",
+      "0000-0002-3943-8953"
     ],
     [
       "厦门大学",
       "乔羽 · 孙世刚组",
       "Yu Qiao",
-      "xiamen"
+      "xiamen",
+      "https://openalex.org/A5100620176",
+      "0000-0002-2191-3875"
     ],
     [
       "厦门大学",
       "孙世刚",
       "Shigang Sun",
-      "xiamen"
+      "xiamen",
+      "https://openalex.org/A5100673667",
+      "0000-0003-2327-4090"
     ],
     [
       "中科院物理所",
       "李泓 · 陈立泉组",
       "Hong Li",
-      "institute of physics"
+      "institute of physics",
+      "https://openalex.org/A5100339418",
+      "0000-0002-8659-086X"
     ],
     [
       "中科院物理所",
