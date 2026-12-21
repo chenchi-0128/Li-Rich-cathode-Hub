@@ -96,3 +96,6 @@ def aggregate():
 if __name__=='__main__':
  fetchall()
  aggregate()
+ if not isfull:
+  from rich_scope import run as expand_rich_scope
+  expand_rich_scope()
