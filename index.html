@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Li-Rich cathode Hub｜富锂锰基文献数据库</title>
+<style>body{margin:auto;width:min(92%,950px);background:#f5f8f6;color:#102f36;font:16px/1.65 system-ui}header{padding:24px 0;font-weight:700}a{color:#006e62}header a{float:right}section{background:radial-gradient(circle at 95% 0,#167568,transparent 55%),#10333c;color:white;padding:5%;border-radius:20px}small{color:#83e5c4;letter-spacing:2px}h1{font-size:clamp(23px,4vw,40px);margin:10px 0 24px}form{display:flex}input,button{padding:13px;border:0;border-radius:8px;font:inherit}input{flex:1;min-width:0}button{background:#a1efd1;color:#10333c;cursor:pointer;margin-left:6px}nav{margin-top:14px}nav button{background:#ffffff17;color:white;font-size:14px;padding:6px 10px;margin:3px}article{padding:20px 0;border-top:1px solid #ccdcd5;overflow-wrap:anywhere}h3{margin:5px 0}details{margin:22px 0}summary{cursor:pointer}p{color:#49656a}</style>
+<header><a href="#weekly">订阅周报 ↓</a>◈ Li-Rich cathode Hub</header>
+<section><small>Li · Mn · O　 /　RESEARCH LIBRARY</small><h1>富锂锰基文献数据库</h1>
+<form id="search"><input id="q" type=search aria-label="关键词" placeholder="英文关键词、作者或 DOI"><button>检索</button></form>
+<nav id="topics"></nav></section>
+<details id="weekly" open><summary>每周文献更新</summary>在 <a href="https://github.com/chenchi-0128/Li-Rich-cathode-Hub">GitHub 仓库</a> 选择 Watch → Custom → Releases，接收维护者发布的周报。也可订阅 <a href="https://github.com/chenchi-0128/Li-Rich-cathode-Hub/releases.atom">Atom</a>。</details>
+<h2>维护者精选</h2><div id="picked"></div><h2>在线检索 · Europe PMC</h2><div id="results" aria-live="polite"></div>
+<script>
+const $=id=>document.getElementById(id)
+let seq=0
+function show(box,list,empty){
+box.replaceChildren()
+if(!list.length)box.textContent=empty
+for(const x of list){
+let a=document.createElement('article')
+for(const [tag,value,url] of [['div',[x.year,x.journal].filter(Boolean).join(' · ')],['h3',x.title],['p',x.authors],['a','原文 ↗　',x.doi?'https://doi.org/'+x.doi:x.url],['a','开放 PDF ↓',x.pdf]]){
+if(tag==='a'&&!/^https:\/\//.test(url))continue
+let el=document.createElement(tag);el.textContent=value||'';if(url)el.href=url;a.append(el)}
+box.append(a)}}
+async function run(){
+let n=++seq,k=$('q').value.trim(),box=$('results')
+box.textContent='正在检索…'
+fetch('papers.json').then(r=>r.json()).then(data=>{if(n===seq)show($('picked'),data.filter(x=>JSON.stringify(x).toLowerCase().includes(k.toLowerCase())),'暂无匹配的精选文献。')}).catch(()=>$('picked').textContent='精选列表加载失败')
+let query='(TITLE_ABS:"Li-rich" OR TITLE_ABS:"lithium-rich") AND (manganese OR Mn OR "Mn-based") AND cathode'+(k?' AND "'+k.replaceAll('"','')+'"':'')
+try{
+let r=await fetch('https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=50&query='+encodeURIComponent(query))
+let rows=(await r.json()).resultList.result
+if(n===seq)show(box,rows.map(x=>({title:x.title,year:x.pubYear,journal:x.journalTitle,authors:x.authorString,doi:x.doi,url:'https://europepmc.org/article/'+x.source+'/'+x.id,pdf:x.isOpenAccess==='Y'&&x.hasPDF==='Y'&&x.pmcid?'https://europepmc.org/articles/'+x.pmcid+'?pdf=render':''})),'未找到结果，请尝试其他英文关键词。')
+}catch{if(n===seq)box.textContent='在线检索暂时不可用，请稍后重试。'}}
+$('search').onsubmit=e=>{e.preventDefault();run()}
+for(let [label,key] of Object.entries({'全部':'','氧氧化还原':'oxygen redox','电压衰减':'voltage decay','掺杂':'doping','表面包覆':'coating'})){
+let b=document.createElement('button');b.textContent=label;b.onclick=()=>{$('q').value=key;run()};$('topics').append(b)}
+run()</script></html>
