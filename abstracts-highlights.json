@@ -118,5 +118,46 @@
   "10.1016/j.joule.2017.10.008": {
     "text": "这项钠离子正极研究在 P3 型 Na₀.₆[Li₀.₂Mn₀.₈]O₂ 中用中子全散射探测到约 2.506 Å 的短 O–O 距离。作者据此讨论层状结构如何稳定氧化后的含氧物种，而非简单归因于更强的金属–氧共价性。",
     "url": "https://doi.org/10.1016/j.joule.2017.10.008"
+  },
+  "10.1016/j.jechem.2026.08.072": {
+    "text": "用 Li₆PS₅Cl 构建正极表面功能层，通过多种阴离子共同调控高电压下的活性氧。研究把这种界面设计用于减缓富锂锰基正极的电压衰减。",
+    "url": "https://www.sciencedirect.com/science/article/pii/S2095495626006789",
+    "basis": "publisher"
+  },
+  "10.1016/j.jechem.2026.08.064": {
+    "text": "用氢键把柔性的羧甲基纤维素与刚性的纤维素纳米晶连接，构成软硬结合的界面。设计一方面维持界面结构，另一方面调节锂离子脱溶剂化和电荷转移动力学。",
+    "url": "https://www.sciencedirect.com/science/article/pii/S2095495626006613",
+    "basis": "publisher"
+  },
+  "10.1016/j.nanoen.2026.112487": {
+    "text": "以 1,4-丁烷磺内酯为界面膜前体调节表面氧反应。先在 4.7 V 化成后，于 2.3–4.5 V、125 mA g⁻¹ 循环 100 圈，改性样品容量保持率为 79%，对照为 57%。",
+    "url": "https://pure.skku.edu/en/publications/stabilizing-li-and-mn-rich-layered-cathodes-through-oxygen-redox-/"
+  },
+  "10.1016/j.nanoen.2026.112379": {
+    "text": "采用梯度 Sr 掺杂，让近表面高浓度 Sr 降低界面反应性，并利用 Sr²⁺ 锚定晶格氧、减弱锰的 Jahn–Teller 畸变。作者观察到结构与循环稳定性改善。",
+    "url": "https://www.sciencedirect.com/science/article/pii/S221128552600683X",
+    "basis": "publisher"
+  },
+  "10.1016/j.est.2026.124565": {
+    "text": "在高压富锂正极体系中实测多类商用功能化隔膜。PI/Al₂O₃ 与 PET/MgO 的循环表现较好；采用 PI/Al₂O₃ 的 2 Ah 软包电池在文中针刺试验中表现更好。",
+    "url": "https://www.sciencedirect.com/science/article/pii/S2352152X26042295",
+    "basis": "publisher"
+  },
+  "10.1016/j.ensm.2026.105664": {
+    "text": "用 Nb 取代调节 Ir–O 电子结构，让高压段更多由过渡金属参与电荷补偿。Li₂Ir₀.₈₅Nb₀.₁₅O₃ 第二圈比容量为 180.01 mAh g⁻¹，100 圈后容量保持率为 63.9%。",
+    "url": "https://www.sciencedirect.com/science/article/pii/S2405829726007968"
+  },
+  "10.1016/j.jmst.2026.03.034": {
+    "text": "BTFMS 作为双功能电解液添加剂：一端清除活性氧，另一端帮助形成富含 LiF、含硼物种和硫酸盐的正极界面膜。作者由此减少了活性氧诱发的电解液副反应。",
+    "url": "https://www.sciencedirect.com/science/article/pii/S1005030226001994",
+    "basis": "publisher"
+  },
+  "10.1016/j.ssi.2026.117340": {
+    "text": "合成 Li₂MnO₃ 基材料时，以 LiCl 替代部分 Li₂CO₃。随 LiCl 比例升高，样品中的 LiMn₂O₄ 尖晶石增多、电子电导增强；电子顺磁共振检测到 Mn³⁺/Mn⁴⁺。",
+    "url": "https://www.sciencedirect.com/science/article/pii/S016727382600216X"
+  },
+  "10.1016/j.jelechem.2026.120581": {
+    "text": "在不额外掺杂或包覆的对比实验中，900 °C 煅烧样品表现最优，0.1 C 首次放电为 242.5 mAh g⁻¹，1 C 循环 200 圈后保持 83.8%。作者把表现归因于有限的表面尖晶石化和富无机界面膜。",
+    "url": "https://www.sciencedirect.com/science/article/pii/S1572665726007952"
   }
 }
