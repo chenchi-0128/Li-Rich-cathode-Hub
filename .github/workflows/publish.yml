@@ -1,0 +1,27 @@
+name: Publish curated paper
+on:
+  workflow_dispatch:
+    inputs:
+      change:
+        description: 粘贴管理员后台生成的发布内容
+        required: true
+        type: string
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.actor == github.repository_owner && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python publish.py
+        env:
+          JOB: ${{ inputs.change }}
+      - run: |
+          git config user.name "Li-Rich Hub"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add papers.json
+          git commit -m "Update curated library" || exit 1
+          git push origin HEAD:main
