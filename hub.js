@@ -23,17 +23,40 @@ function identity(x,p){
  if(!id&&!full&&![last+first[0],first[0]+last].includes(n))continue
  return {i,status:known||(id?'标识匹配':full&&ev[0]?'单位匹配':'待核'),ids:[...a,ev[1]].filter(Boolean).join(' · ')}
  }}
+const groups=[
+ ['北大夏定国-李彪组','夏定国','李彪'],
+ ['厦大谢清水-彭栋梁','谢清水','彭栋梁'],
+ ['宁波材料所邱报-刘兆平','邱报','刘兆平'],
+ ['厦大乔羽-孙世刚','乔羽','孙世刚']]
+function combine(list){
+ for(let [key,...members] of groups){
+  let pair=members.map(n=>list.find(p=>p[1]===n))
+  if(!pair.every(Boolean))continue
+  if(!(key in follow))follow[key]=pair.some(p=>follow[p[2]])
+  list=list.filter(p=>!pair.includes(p))
+  let team=['',key,key,''];team.team=pair;list.push(team)
+ }
+ return list
+}
+function matchTeam(x,p){
+ const hits=p.team.map(m=>({name:m[1],a:identity(x,m)})).filter(h=>h.a)
+ if(!hits.length)return
+ const active=hits.filter(h=>h.a.status!=='排除')
+ const show=active.length?active:hits
+ const status=checks[p[2]+'|'+x.doi]||['已核','标识匹配','单位匹配','待核','排除'].find(s=>show.some(h=>h.a.status===s))
+ return {i:show[0].a.i,status,ids:show.map(h=>h.a.ids).filter(Boolean).join(' · '),positions:show.map(h=>h.name+' 第 '+(h.a.i+1)+' 位').join('、'),both:active.length===2}
+}
 function index(){
- for(let x of rows){x.matches={};for(let p of P){let a=identity(x,p);if(a)x.matches[p[2]]=a}}
+ for(let x of rows){x.matches={};for(let p of P){let a=p.team?matchTeam(x,p):identity(x,p);if(a)x.matches[p[2]]=a}}
 }
 function change(m){if(m===4)return;mode=m;oxy=0;selected='';co='';state='';core=oa=false;$('q').value='';limit=12;render();scrollTo(0,0)}
-function choose(i){selected=items[i][0];limit=12;render()}
+function choose(i){co='';selected=mode===0&&selected===items[i][0]?'':items[i][0];limit=12;render()}
 function mark(i){let d=results[i].doi;fav[d]=!fav[d];save('fav',fav);render()}
 function watch(){follow[selected]=!follow[selected];save('follow',follow);render()}
 function review(i,s){checks[selected+'|'+results[i].doi]=['待核','已核','排除'][s];save('checks',checks);index();render()}
 function samePerson(list,n){
  const key=norm(n)
- return list.find(p=>[p[1],p[1].split(' ·')[0],p[2],p[2].split(' ').reverse().join(' ')].some(v=>norm(v)===key))
+ return list.find(p=>(p.team&&samePerson(p.team,n))||[p[1],p[1].split(' ·')[0],p[2],p[2].split(' ').reverse().join(' ')].some(v=>norm(v)===key))
 }
 function mergePeople(base){
  const list=base.map(p=>[p[0],p[1].split(' ·')[0],...p.slice(2)])
@@ -65,28 +88,31 @@ function render(){
  let week=mode===0,person=mode===2,admin=false
  let today=new Date(Date.now()+28800000).toISOString().slice(0,10),start=new Date(Date.parse(today)-6*86400000).toISOString().slice(0,10)
  const recent=x=>x.date>=start&&x.date<=today&&J.includes(x.journal)
- $('stats').innerHTML=[['候选与精选',rows.length],['近七日',rows.filter(recent).length],['开放 PDF',rows.filter(x=>x.pdf).length],['研究人员',P.length]].map(([k,v])=>'<span><b>'+v+'</b>'+k+'</span>').join('')
+ $('stats').innerHTML=[['候选与精选',rows.length],['近七日',rows.filter(recent).length],['开放 PDF',rows.filter(x=>x.pdf).length],['研究人员及课题组',P.length]].map(([k,v])=>'<span><b>'+v+'</b>'+k+'</span>').join('')
  $('tabs').innerHTML=modes.map((t,i)=>i===4&&!admin?'':button(t,'change('+i+')',mode===i)).join('')
  let pool=rows.filter(x=>oxy===0||oxy===1&&x.via?.includes('氧活性')||oxy===2&&x.via?.includes('正文')).filter(x=>week?recent(x):mode===3?fav[x.doi]:true)
  let match=x=>x.matches[selected]
  if(person){
- let counts=P.map(([unit,label,en])=>[en,(follow[en]?'★ ':'')+unit+' · '+label,pool.filter(x=>x.matches[en]&&x.matches[en].status!=='排除').length])
+ let counts=P.map(([unit,label,en])=>[en,(follow[en]?'★ ':'')+(unit?unit+' · ':'')+label,pool.filter(x=>x.matches[en]&&x.matches[en].status!=='排除').length])
  counts.sort((a,b)=>(!!follow[b[0]]-!!follow[a[0]])||b[2]-a[2]);if(!selected)selected=counts[0][0];items=counts
  }else{
  let j=[...J,...Array.from(new Set(pool.map(x=>x.journal).filter(j=>!J.includes(j)))).sort()]
  items=[['','全部期刊',pool.length],...(week?W:j).map(k=>[k,k||'未知',pool.filter(x=>x.journal===k).length])]
  }
+ if(week)items=items.filter(([v,,n])=>v&&n>0)
+ $('layout').style.display=week?'block':''
+ $('side').style.cssText=week?'position:static;max-height:none;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0;background:none;border:none':''
  let max=Math.max(1,...items.slice(person?0:1).map(a=>a[2]))
- $('side').innerHTML='<small>'+(person?'关注优先 · 按候选篇数推荐':'期刊分布 · '+items.length+' 项')+'</small>'+items.map(([v,t,n],i)=>'<button class="'+(selected===v?'on':'')+'" onclick="choose('+i+')"><b>'+n+'</b>'+E(t)+'<i style="width:'+Math.min(100,n*100/max)+'%"></i></button>').join('')
+ $('side').innerHTML=week?(items.length?'<small>本周有更新</small>'+items.map(([v,t,n],i)=>'<button style="width:auto;margin:0;border:1px solid #d5dfe3" class="'+(selected===v?'on':'')+'" onclick="choose('+i+')">'+E(t)+' · '+n+'</button>').join('')+(selected?button('清除筛选','selected=String();render()'):''):''):'<small>'+(person?'关注优先 · 按候选篇数推荐':'期刊分布 · '+items.length+' 项')+'</small>'+items.map(([v,t,n],i)=>'<button class="'+(selected===v?'on':'')+'" onclick="choose('+i+')"><b>'+n+'</b>'+E(t)+'<i style="width:'+Math.min(100,n*100/max)+'%"></i></button>').join('')
  const select=(k,options,v)=>'<select onchange="'+k+'=this.value;limit=12;render()">'+options.map(([a,b])=>'<option value="'+E(a)+'" '+(a===v?'selected':'')+'>'+E(b)+'</option>').join('')+'</select>'
- $('tools').innerHTML=button('富锂氧活性','oxy=oxy===1?0:1;if(mode!==2)selected=String();limit=12;render()',oxy===1)+button('正文命中 · 待核','oxy=oxy===2?0:2;if(mode!==2)selected=String();limit=12;render()',oxy===2)+button('开放 PDF','oa=!oa;render()',oa)+(person?button(follow[selected]?'已关注':'＋ 关注','watch()',follow[selected])+button('添加学者','addPerson()')+select('co',[['','共同署名不限'],...P.filter(p=>p[2]!==selected).map(p=>[p[2],p[1]])],co)+select('state',[['','全部候选'],...['待核','标识匹配','单位匹配','已核','排除'].map(k=>[k,k])],state):mode===1?button('2000–2026','core=!core;render()',core):'')
+ $('tools').innerHTML=button('富锂氧活性','oxy=oxy===1?0:1;if(mode!==2)selected=String();limit=12;render()',oxy===1)+button('正文命中 · 待核','oxy=oxy===2?0:2;if(mode!==2)selected=String();limit=12;render()',oxy===2)+button('开放 PDF','oa=!oa;render()',oa)+(person?button(follow[selected]?'已关注':'＋ 关注','watch()',follow[selected])+button('添加学者','addPerson()')+select('co',[['','共同署名不限'],...(groups.some(g=>g[0]===selected)?[['both','组内两人共同署名']]:[]),...P.filter(p=>p[2]!==selected).map(p=>[p[2],p[1]])],co)+select('state',[['','全部候选'],...['待核','标识匹配','单位匹配','已核','排除'].map(k=>[k,k])],state):mode===1?button('2000–2026','core=!core;render()',core):'')
  let terms=$('q').value.trim().split(/\s+/).map(norm),k=$('sort').value
- results=pool.filter(x=>(person?match(x)&&(state?match(x).status===state:match(x).status!=='排除')&&(!co||x.matches[co]&&x.matches[co].status!=='排除'):!selected||x.journal===selected)&&(!oa||x.pdf)&&(!core||(admin?x.picked:x.date>='2000'&&x.date<'2027'))&&terms.every(t=>x.key.includes(t)))
+ results=pool.filter(x=>(person?match(x)&&(state?match(x).status===state:match(x).status!=='排除')&&(!co||co==='both'&&match(x).both||x.matches[co]&&x.matches[co].status!=='排除'):!selected||x.journal===selected)&&(!oa||x.pdf)&&(!core||(admin?x.picked:x.date>='2000'&&x.date<'2027'))&&terms.every(t=>x.key.includes(t)))
  results.sort((a,b)=>a[k]==null?1:b[k]==null?-1:(asc?1:-1)*(k==='date'?a.date.localeCompare(b.date):a[k]-b[k]))
  $('info').textContent=(week?start+' 至 '+today+' · 已配置 '+J.length+' 本 · ':person?selected+' · 单位及标识为匹配线索 · 已核 '+results.filter(x=>match(x).status==='已核').length+' 篇 · ':admin?'仅仓库所有者可在 GitHub 发布 · ': '按期刊浏览 · ') + results.length+' 条结果'
  $('list').innerHTML=results.slice(0,limit).map((x,i)=>{
  let a=person&&match(x)
- return '<article><div class="row"><span class="tag">'+E(x.journal)+'</span><small>'+E(x.date)+' · 引用 '+(x.cites??'—')+' · 相关度 '+x.score+'</small>'+(x.via?'<span class="tag">'+E(x.via)+'</span>':'')+(x.picked?'◆ 精选':'')+'</div><h3>'+E(x.title)+'</h3>'+E(x.zh||x.mt||'')+'<p>'+E(names(x).join(', '))+'</p>'+(a?'<p>第 '+(a.i+1)+' / '+names(x).length+' 位 · '+E(a.status)+' '+E(a.ids)+(peers(x)?' · 共同署名候选 '+E(peers(x)):'')+'</p>'+button('确认','review('+i+',1)')+button('排除','review('+i+',2)')+button('待核','review('+i+',0)'):'')+'<div class="row">'+button('摘要与题录','detail('+i+')')+link('https://doi.org/'+x.doi,'原文')+pdfLinks(x)+button(fav[x.doi]?'★ 已收藏':'☆ 收藏','mark('+i+')',fav[x.doi])+'</div></article>'}).join('')+(results.length>limit?button('加载更多','limit+=12;render()'):results.length?'':'<div class="panel">暂无匹配论文。可切换期刊、清空搜索或查看完整文献库。</div>')
+ return '<article><div class="row"><span class="tag">'+E(x.journal)+'</span><small>'+E(x.date)+' · 引用 '+(x.cites??'—')+' · 相关度 '+x.score+'</small>'+(x.via?'<span class="tag">'+E(x.via)+'</span>':'')+(x.picked?'◆ 精选':'')+'</div><h3>'+E(x.title)+'</h3>'+E(x.zh||x.mt||'')+'<p>'+E(names(x).join(', '))+'</p>'+(a?'<p>'+E(a.positions||('第 '+(a.i+1)+' / '+names(x).length+' 位'))+' · '+E(a.status)+' '+E(a.ids)+(peers(x)?' · 共同署名候选 '+E(peers(x)):'')+'</p>'+button('确认','review('+i+',1)')+button('排除','review('+i+',2)')+button('待核','review('+i+',0)'):'')+'<div class="row">'+button('摘要与题录','detail('+i+')')+link('https://doi.org/'+x.doi,'原文')+pdfLinks(x)+button(fav[x.doi]?'★ 已收藏':'☆ 收藏','mark('+i+')',fav[x.doi])+'</div></article>'}).join('')+(results.length>limit?button('加载更多','limit+=12;render()'):results.length?'':'<div class="panel">暂无匹配论文。可切换期刊、清空搜索或查看完整文献库。</div>')
 }
 let active
 function plain(s){return String(s||'').replace(/<[^>]*>/g,'')}
@@ -110,7 +136,7 @@ const fields={doi:'DOI',title:'英文题名',zh:'中文题名',authors:'完整�
 $('export').onclick=()=>{
  let quote=s=>'"'+String(s??'').replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"'
  let cols=[...Object.keys(fields),'cites','score','source','mt','mtAbs','position','verification']
- let csv=[cols,...results.map(x=>cols.map(k=>k==='position'?(x.matches[selected]?.i+1||''):k==='verification'?x.matches[selected]?.status:x[k]))].map(a=>a.map(quote).join(',')).join('\r\n')
+ let csv=[cols,...results.map(x=>cols.map(k=>k==='position'?(x.matches[selected]?.positions||x.matches[selected]?.i+1||''):k==='verification'?x.matches[selected]?.status:x[k]))].map(a=>a.map(quote).join(',')).join('\r\n')
  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));a.download='Li-Rich.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
 async function loadOxygen(){
@@ -120,7 +146,7 @@ async function loadOxygen(){
 let missing=false
 async function init(){
  let [config,manual,updates,status,...parts]=await Promise.all([get('config.json'),data('papers.json'),data('updates.json'),data('status.json'),...Array.from({length:9},(_,i)=>get('part'+i+'.json'))])
- J=config.journals;W=config.weekly;P=mergePeople(config.people);curated=manual
+ J=config.journals;W=config.weekly;P=combine(mergePeople(config.people));curated=manual
  let [flags,...additions]=await loadOxygen();parts.push(...additions);let map=new Map(),titles=new Set()
  for(let x of [...updates,...parts.flat()]){
  if(flags[x.doi]){x.via='氧活性 · 题录命中';x.tags=(x.tags||'')+' 富锂 氧活性 '+flags[x.doi]}let t=norm(x.title);if(map.has(x.doi)||titles.has(t))continue
