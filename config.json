@@ -1,0 +1,187 @@
+{
+  "journals": [
+    "Nature",
+    "Science",
+    "Nature Energy",
+    "Nature Materials",
+    "Nature Chemistry",
+    "Nature Nanotechnology",
+    "Nature Communications",
+    "Science Advances",
+    "Joule",
+    "Journal of the American Chemical Society",
+    "Advanced Materials",
+    "Angewandte Chemie International Edition",
+    "Energy & Environmental Science"
+  ],
+  "people": [
+    [
+      "法兰西公学院",
+      "Jean-Marie Tarascon",
+      "Jean Marie Tarascon",
+      "college de france"
+    ],
+    [
+      "牛津大学",
+      "Peter G. Bruce",
+      "Peter Bruce",
+      "oxford"
+    ],
+    [
+      "阿贡国家实验室",
+      "Tongchao Liu",
+      "Tongchao Liu",
+      "argonne"
+    ],
+    [
+      "剑桥大学",
+      "Clare P. Grey",
+      "Clare Grey",
+      "cambridge"
+    ],
+    [
+      "斯坦福大学",
+      "William C. Chueh",
+      "William Chueh",
+      "stanford"
+    ],
+    [
+      "加州大学伯克利分校",
+      "Gerbrand Ceder",
+      "Gerbrand Ceder",
+      "berkeley"
+    ],
+    [
+      "芝加哥大学",
+      "Ying Shirley Meng",
+      "Ying Meng",
+      "chicago"
+    ],
+    [
+      "首尔大学",
+      "Kisuk Kang",
+      "Kisuk Kang",
+      "seoul"
+    ],
+    [
+      "劳伦斯伯克利国家实验室",
+      "Wanli Yang",
+      "Wanli Yang",
+      "berkeley"
+    ],
+    [
+      "阿贡国家实验室",
+      "Michael M. Thackeray",
+      "Michael Thackeray",
+      "argonne"
+    ],
+    [
+      "牛津大学",
+      "Robert A. House",
+      "Robert House",
+      "oxford"
+    ],
+    [
+      "香港城市大学",
+      "刘奇",
+      "Qi Liu",
+      "city university of hong kong"
+    ],
+    [
+      "北京大学",
+      "李彪 · 夏定国组",
+      "Biao Li",
+      "peking"
+    ],
+    [
+      "北京大学",
+      "夏定国",
+      "Dingguo Xia",
+      "peking"
+    ],
+    [
+      "北京工业大学",
+      "尉海军",
+      "Haijun Yu",
+      "beijing university of technology"
+    ],
+    [
+      "清华大学化工系",
+      "张强",
+      "Qiang Zhang",
+      "tsinghua"
+    ],
+    [
+      "北京大学",
+      "潘锋",
+      "Feng Pan",
+      "peking"
+    ],
+    [
+      "中科院物理所",
+      "禹习谦",
+      "Xiqian Yu",
+      "institute of physics"
+    ],
+    [
+      "北京大学深圳研究生院",
+      "肖荫果",
+      "Yinguo Xiao",
+      "peking"
+    ],
+    [
+      "厦门大学",
+      "谢清水 · 彭栋梁组",
+      "Qingshui Xie",
+      "xiamen"
+    ],
+    [
+      "厦门大学",
+      "彭栋梁",
+      "Dongliang Peng",
+      "xiamen"
+    ],
+    [
+      "中科院化学所",
+      "郭玉国",
+      "Yuguo Guo",
+      "institute of chemistry"
+    ],
+    [
+      "中科院宁波材料所",
+      "邱报 · 刘兆平组",
+      "Bao Qiu",
+      "ningbo"
+    ],
+    [
+      "中科院宁波材料所",
+      "刘兆平",
+      "Zhaoping Liu",
+      "ningbo"
+    ],
+    [
+      "厦门大学",
+      "乔羽 · 孙世刚组",
+      "Yu Qiao",
+      "xiamen"
+    ],
+    [
+      "厦门大学",
+      "孙世刚",
+      "Shigang Sun",
+      "xiamen"
+    ],
+    [
+      "中科院物理所",
+      "李泓 · 陈立泉组",
+      "Hong Li",
+      "institute of physics"
+    ],
+    [
+      "中科院物理所",
+      "陈立泉",
+      "Liquan Chen",
+      "institute of physics"
+    ]
+  ]
+}
