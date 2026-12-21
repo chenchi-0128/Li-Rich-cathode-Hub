@@ -113,7 +113,7 @@ async function init(){
  rows=[...map.values()]
  for(let x of rows){x.date=x.date||String(x.year||'');x.journal=J.find(j=>norm(j)===norm(x.journal))||x.journal||'其他';x.key=norm([x.title,x.zh,x.authors,x.journal,x.doi,x.tags,x.note,x.abstract,x.zhAbstract].join(' '))}
  index();$('status').textContent='最近索引 '+status.date+' · '+status.sources.join(' / ')+' · 每日追踪 '+J.length+' 本期刊及扩展来源'
- $('q').oninput=()=>{limit=12;render()};$('sort').onchange=render;$('dir').onclick=()=>{asc=!asc;$('dir').textContent=asc?'升序 ↑':'降序 ↓';render()};$('manage').onclick=()=>change(4);render()
+ $('q').oninput=()=>{limit=12;render()};$('sort').onchange=render;$('dir').onclick=()=>{asc=!asc;$('dir').textContent=asc?'升序 ↑':'降序 ↓';render()};$('manage').onclick=()=>change(4);if(location.hash==='#admin')change(4);else if(location.hash==='#week')change(0);else if(location.hash==='#authors')change(2);else render()
 }
 let W
 init().catch(e=>{$('list').textContent='索引读取失败，请刷新重试。'+e;console.error(e)})
