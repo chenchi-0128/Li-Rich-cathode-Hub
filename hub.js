@@ -31,7 +31,34 @@ function choose(i){selected=items[i][0];limit=12;render()}
 function mark(i){let d=results[i].doi;fav[d]=!fav[d];save('fav',fav);render()}
 function watch(){follow[selected]=!follow[selected];save('follow',follow);render()}
 function review(i,s){checks[selected+'|'+results[i].doi]=['待核','已核','排除'][s];save('checks',checks);index();render()}
-function addPerson(){let n=prompt('输入作者完整英文署名');if(n?.trim()&&!P.some(p=>p[2]===n.trim())){n=n.trim();custom[n]=['自选',n,n,''];save('custom',custom);P.push(custom[n]);selected=n;follow[n]=true;save('follow',follow);index();render()}}
+function samePerson(list,n){
+ const key=norm(n)
+ return list.find(p=>[p[1],p[1].split(' ·')[0],p[2],p[2].split(' ').reverse().join(' ')].some(v=>norm(v)===key))
+}
+function mergePeople(base){
+ const list=base.map(p=>[p[0],p[1].split(' ·')[0],...p.slice(2)])
+ for(const p of Object.values(custom)){
+  const old=p[2],hit=samePerson(list,old)
+  if(!hit){list.push(p);continue}
+  const name=hit[2]
+  if(name===old)continue
+  if(follow[old])follow[name]=true
+  delete follow[old]
+  for(const k of Object.keys(checks))if(k.startsWith(old+'|')){
+   checks[name+k.slice(old.length)]??=checks[k];delete checks[k]
+  }
+ }
+ save('follow',follow);save('checks',checks)
+ return list
+}
+function addPerson(){
+ const n=prompt('输入作者中文名或完整英文署名')?.trim()
+ if(!n||!norm(n))return
+ const existing=samePerson(P,n)
+ if(!existing){custom[n]=['自选',n,n,''];save('custom',custom);P.push(custom[n]);index()}
+ selected=existing?existing[2]:n;follow[selected]=true;save('follow',follow)
+ co=state='';oa=false;$('q').value='';limit=12;render()
+}
 function peers(x){return P.filter(p=>p[2]!==selected&&x.matches[p[2]]&&x.matches[p[2]].status!=='排除').map(p=>p[1]).join('、')}
 let items=[]
 function render(){
@@ -88,7 +115,7 @@ $('export').onclick=()=>{
 }
 async function init(){
  let [config,manual,updates,status,...parts]=await Promise.all([get('config.json'),data('papers.json'),data('updates.json'),data('status.json'),...Array.from({length:9},(_,i)=>get('part'+i+'.json'))])
- J=config.journals;W=config.weekly;P=[...config.people,...Object.values(custom)];curated=manual
+ J=config.journals;W=config.weekly;P=mergePeople(config.people);curated=manual
  let map=new Map(),titles=new Set()
  for(let x of [...updates,...parts.flat()]){
  let t=norm(x.title);if(map.has(x.doi)||titles.has(t))continue
