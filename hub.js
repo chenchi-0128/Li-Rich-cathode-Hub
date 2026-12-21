@@ -15,6 +15,15 @@ function pdfLinks(x){
  let pmc=x.pdf?.match(/PMC\d+/)?.[0]
  return (pmc?link('https://pmc.ncbi.nlm.nih.gov/articles/'+pmc+'/','PMC 全文')+' ':'')+link(x.pdf,'PDF')
 }
+function supplementalLinks(x,expanded=false){
+ const entry=x.si
+ if(!entry)return ''
+ const files=Array.isArray(entry.files)?entry.files:[]
+ if(!expanded && files.length===1)return ' '+link(files[0].url,'SI 附件')
+ if(!expanded)return ' '+(files.length>1?button('SI（'+files.length+' 个附件）','detail('+results.indexOf(x)+')'):link(entry.page,'SI 官方入口'))
+ const direct=files.map((f,i)=>'<li>'+link(f.url,f.name||'补充附件 '+(i+1))+'</li>').join('')
+ return '<section aria-label="补充材料"><h4>补充材料（SI）</h4>'+(direct?'<ul>'+direct+'</ul>':'')+link(entry.page,'官方补充材料入口')+'</section>'
+}
 function popup(html){$('body').innerHTML=html;if(!$('modal').open)$('modal').showModal()}
 function identity(x,p){
  const [unit,label,en,aff,aid,orcid]=p
@@ -157,25 +166,34 @@ function render(){
  $('info').textContent=(week?start+' 至 '+today+'（北京时间） · 已配置 '+W.length+' 本 · ':person?selected+' · 单位及标识为匹配线索 · 已核 '+results.filter(x=>match(x).status==='已核').length+' 篇 · ':admin?'仅仓库所有者可在 GitHub 发布 · ': '按期刊浏览'+(activeTopic?' · '+LiteratureTopics.labels[activeTopic]:'')+(from||to?' · '+(from&&to?from+'–'+to:from?from+' 年起':to+' 年及以前'):'')+' · ') + results.length+' 条结果'
  $('list').innerHTML=results.slice(0,limit).map((x,i)=>{
  let a=person&&match(x)
- return '<article><div class="row"><span class="tag">'+E(x.journal)+'</span><small>'+E(x.date)+' · 引用 '+(x.cites??'—')+' · 相关度 '+x.score+'</small>'+(x.via?'<span class="tag">'+E(x.via)+'</span>':'')+(archive?'<span class="tag topic-pill">'+E(LiteratureTopics.labels[x.topic])+'</span>':'')+(x.picked?'◆ 精选':'')+'</div><h3>'+E(x.title)+'</h3>'+titleLine(x)+'<p>'+E(names(x).join(', '))+'</p>'+(a?'<p>'+E(a.positions||('第 '+(a.i+1)+' / '+names(x).length+' 位'))+' · '+E(a.status)+' '+E(a.ids)+(peers(x)?' · 共同署名候选 '+E(peers(x)):'')+'</p>'+button('确认','review('+i+',1)')+button('排除','review('+i+',2)')+button('待核','review('+i+',0)'):'')+'<div class="row">'+button('摘要与题录','detail('+i+')')+link('https://doi.org/'+x.doi,'原文')+pdfLinks(x)+button(fav[x.doi]?'★ 已收藏':'☆ 收藏','mark('+i+')',fav[x.doi])+'</div></article>'}).join('')+(results.length>limit?button('加载更多','limit+=12;render()'):results.length?'':reversed?'<div class="panel">请先调整年份范围。</div>':'<div class="panel">暂无匹配论文。可放宽筛选条件后再试。</div>')
+ return '<article><div class="row"><span class="tag">'+E(x.journal)+'</span><small>'+E(x.date)+' · 引用 '+(x.cites??'—')+' · 相关度 '+x.score+'</small>'+(x.via?'<span class="tag">'+E(x.via)+'</span>':'')+(archive?'<span class="tag topic-pill">'+E(LiteratureTopics.labels[x.topic])+'</span>':'')+(x.picked?'◆ 精选':'')+'</div><h3>'+E(x.title)+'</h3>'+titleLine(x)+'<p>'+E(names(x).join(', '))+'</p>'+(a?'<p>'+E(a.positions||('第 '+(a.i+1)+' / '+names(x).length+' 位'))+' · '+E(a.status)+' '+E(a.ids)+(peers(x)?' · 共同署名候选 '+E(peers(x)):'')+'</p>'+button('确认','review('+i+',1)')+button('排除','review('+i+',2)')+button('待核','review('+i+',0)'):'')+'<div class="row">'+button('摘要与题录','detail('+i+')')+link('https://doi.org/'+x.doi,'原文')+pdfLinks(x)+supplementalLinks(x)+button(fav[x.doi]?'★ 已收藏':'☆ 收藏','mark('+i+')',fav[x.doi])+'</div></article>'}).join('')+(results.length>limit?button('加载更多','limit+=12;render()'):results.length?'':reversed?'<div class="panel">请先调整年份范围。</div>':'<div class="panel">暂无匹配论文。可放宽筛选条件后再试。</div>')
 }
 let active
 function plain(s){return String(s||'').replace(/<[^>]*>/g,'')}
 async function cross(d){return (await get('https://api.crossref.org/works/'+U(d))).message}
+function doiKey(d){return String(d||'').toLowerCase().replace(/^https?:\/\/doi\.org\//,'').trim()}
+function translatedAbstract(x){
+ if(!x.zhAbstract)return ''
+ const t=x.abstractTranslation
+ return '<h4>中文摘要</h4><p>'+E(x.zhAbstract)+'</p>'+(t?'<small>'+E(t.method)+' · '+link(t.url,'原摘要')+' '+link(t.license?.replace(/^http:/,'https:'),'许可')+'</small>':'')
+}
 async function detail(i){
  let x=active=results[i]
- popup('<h3>'+E(x.title)+'</h3>'+titleLine(x)+'<p>'+E(names(x).join(', '))+'</p>'+link('https://doi.org/'+x.doi,x.doi)+' · '+E(x.source)+' · '+E(x.date)+' · '+E(x.journal)+' · 引用 '+(x.cites??'—')+' '+pdfLinks(x)+'<p>'+E(x.note)+' '+link(x.ref,'机构报道')+'</p><p>'+E(x.via)+' '+E(x.tags)+'</p><div id="abs">读取摘要中…</div>')
- let s=x.abstract
- if(!s)try{s=plain((await get('https://www.ebi.ac.uk/europepmc/webservices/rest/search?resultType=core&format=json&query='+U('DOI:"'+x.doi+'"'))).resultList.result[0]?.abstractText)}catch{}
- if(!s)try{s=plain((await cross(x.doi)).abstract)}catch{}
- if(!s)try{const inv=(await get('https://api.openalex.org/works/https://doi.org/'+x.doi)).abstract_inverted_index||{};s=Object.entries(inv).flatMap(([w,pos])=>pos.map(i=>[i,w])).sort((a,b)=>a[0]-b[0]).map(a=>a[1]).join(' ')}catch{}
+ popup('<h3>'+E(x.title)+'</h3>'+titleLine(x)+'<p>'+E(names(x).join(', '))+'</p>'+link('https://doi.org/'+x.doi,x.doi)+' · '+E(x.source)+' · '+E(x.date)+' · '+E(x.journal)+' · 引用 '+(x.cites??'—')+' '+pdfLinks(x)+'<p>'+E(x.note)+' '+link(x.ref,'机构报道')+'</p><p>'+E(x.via)+' '+E(x.tags)+'</p>'+supplementalLinks(x,true)+translatedAbstract(x)+'<h4>原文摘要</h4><div id="abs">读取摘要中…</div>')
+ const doi=doiKey(x.doi)
+ let s=x.abstract,a=x.abstractSource
+ if(!s)try{const r=(await get('https://www.ebi.ac.uk/europepmc/webservices/rest/search?resultType=core&format=json&query='+U('DOI:"'+x.doi+'"'))).resultList.result.find(y=>doiKey(y.doi)===doi&&y.abstractText);s=plain(r?.abstractText);if(s)a='Europe PMC'}catch{}
+ if(!s)try{const r=await cross(x.doi);if(doiKey(r.DOI)===doi){s=plain(r.abstract).replace(/^\s*Abstract\s*/i,'');if(s)a='Crossref'}}catch{}
+ if(!s)try{const r=await get('https://api.openalex.org/works/https://doi.org/'+x.doi);if(doiKey(r.doi)===doi){const inv=r.abstract_inverted_index||{};s=Object.entries(inv).flatMap(([w,pos])=>pos.map(i=>[i,w])).sort((a,b)=>a[0]-b[0]).map(a=>a[1]).join(' ');if(s)a='OpenAlex'}}catch{}
  if(active!==x||!$('abs'))return
- x.abstract=s||'';x.key+=norm(x.abstract)
- $('abs').innerHTML='<p>'+E(s||'来源暂未提供可读摘要，请查看原文。')+'</p><p>'+E(x.zhAbstract)+'</p><div id="translation"></div>'+button('中文机译','translatePaper()')+' '+link('https://translate.google.com/?sl=en&tl=zh-CN&op=translate&text='+U((x.title+'\n'+x.abstract).slice(0,4800)),'外部机译')
+ x.abstract=s||'';x.abstractSource=a;x.key+=norm(x.abstract)
+ const local=s&&!x.zhAbstract&&typeof Translator!=='undefined'
+ $('abs').innerHTML=s?'<p>'+E(s)+'</p>'+(a?'<small>来源：'+E(a)+'</small>':'')+(local?'<div id="translation"></div>'+button('本机中译','translatePaper()'):''):'<p>公开来源暂未返回可核实的原文摘要。'+link('https://doi.org/'+x.doi,'看出版社原文')+'</p>'
 }
 async function translatePaper(){
  let x=active,el=$('translation')
- try{el.textContent='正在准备本机翻译…';let t=await Translator.create({sourceLanguage:'en',targetLanguage:'zh'});let a=await t.translate(x.title),b=x.abstract?await t.translate(x.abstract):'';x.mt=a;x.mtAbs=b;x.key+=norm(a+b);el.textContent='机译 · '+a+' '+b;t.destroy()}catch{el.textContent='当前浏览器未启用本机翻译，可点击外部机译。'}
+ if(!el||!x?.abstract)return
+ try{el.textContent='正在准备本机翻译…';let t=await Translator.create({sourceLanguage:'en',targetLanguage:'zh'});let b=await t.translate(x.abstract);x.mtAbs=b;x.key+=norm(b);el.textContent='本机机译，未人工校对 · '+b;t.destroy()}catch{el.textContent='当前浏览器无法在本机翻译。'}
 }
 const fields={doi:'DOI',title:'英文题名',zh:'中文题名',authors:'完整作者（英文逗号分隔）',journal:'期刊',date:'发表日期 YYYY-MM-DD',pdf:'开放 PDF（HTTPS）',tags:'关键词',abstract:'英文摘要',zhAbstract:'中文摘要',note:'公开导读'}
 $('export').onclick=()=>{
@@ -190,7 +208,7 @@ async function loadOxygen(){
 }
 let missing=false
 async function init(){
- let [config,manual,updates,status,baseTitles,scopeTitles,electrolyteTopics,...parts]=await Promise.all([get('config.json'),data('papers.json'),data('updates.json'),data('status.json'),data('titles.json').catch(()=>null),get('titles-expanded.json?v=electrolyte1').catch(()=>null),get('electrolyte-topics.json?v=electrolyte1').catch(()=>({})),...Array.from({length:9},(_,i)=>get('part'+i+'.json'))])
+ let [config,manual,updates,status,baseTitles,scopeTitles,electrolyteTopics,supplements,abstractTranslations,...parts]=await Promise.all([get('config.json'),data('papers.json'),data('updates.json'),data('status.json'),data('titles.json').catch(()=>null),get('titles-expanded.json?v=electrolyte1').catch(()=>null),get('electrolyte-topics.json?v=electrolyte1').catch(()=>({})),get('supplements.json?v=si1').catch(()=>({})),get('abstracts-zh.json?v=abstract1').catch(()=>({})),...Array.from({length:9},(_,i)=>get('part'+i+'.json'))])
  const translated=baseTitles||scopeTitles?Object.assign(Object.create(null),baseTitles,scopeTitles):null
  J=config.journals;W=config.weekly;P=combine(mergePeople(config.people));curated=manual
  let [flags,...additions]=await loadOxygen();parts.push(...additions);let map=new Map(),titles=new Set()
@@ -199,7 +217,7 @@ async function init(){
  map.set(x.doi,x);titles.add(t)}
  for(let x of manual)map.set(x.doi,{score:20,source:'精选',...map.get(x.doi),...x,picked:true})
  rows=[...map.values()]
- for(let x of rows){let electrolyte=electrolyteTopics[x.doi?.toLowerCase()];if(electrolyte)x.tags=[x.tags,'富锂电解液',electrolyte,'electrolyte'].filter(Boolean).join(' ');let translation=translated?.[x.doi?.toLowerCase()];if(!x.zh&&Object.hasOwn(translated??{},x.doi?.toLowerCase())&&typeof translation==='string'){x.zh=translation;x.zhSource=aiLabel}x.date=x.date||String(x.year||'');x.journal=J.find(j=>norm(j)===norm(x.journal))||x.journal||'其他';x.topic=LiteratureTopics.classify(x);x.key=norm([x.title,x.zh,x.authors,x.journal,x.doi,x.tags,x.via,x.note,x.abstract,x.zhAbstract,LiteratureTopics.labels[x.topic]].join(' '))}
+ for(let x of rows){const doi=x.doi?.toLowerCase();if(Object.hasOwn(supplements,doi))x.si=supplements[doi];if(Object.hasOwn(abstractTranslations,doi)){const tr=abstractTranslations[doi];if(!x.zhAbstract&&tr.zhAbstract){x.zhAbstract=tr.zhAbstract;x.abstractTranslation=tr}}let electrolyte=electrolyteTopics[x.doi?.toLowerCase()];if(electrolyte)x.tags=[x.tags,'富锂电解液',electrolyte,'electrolyte'].filter(Boolean).join(' ');let translation=translated?.[x.doi?.toLowerCase()];if(!x.zh&&Object.hasOwn(translated??{},x.doi?.toLowerCase())&&typeof translation==='string'){x.zh=translation;x.zhSource=aiLabel}x.date=x.date||String(x.year||'');x.journal=J.find(j=>norm(j)===norm(x.journal))||x.journal||'其他';x.topic=LiteratureTopics.classify(x);x.key=norm([x.title,x.zh,x.authors,x.journal,x.doi,x.tags,x.via,x.note,x.abstract,x.zhAbstract,LiteratureTopics.labels[x.topic]].join(' '))}
  index();if(missing)$('stats').before(Object.assign(document.createElement('p'),{textContent:'部分氧活性索引未加载，请刷新重试。'}));$('status').textContent='最近索引 '+status.date+' · '+status.sources.join(' / ')+' · 每日追踪 '+J.length+' 本期刊及扩展来源'+(translated===null?' · 中文题名索引暂未载入':'')
  initYearFilters()
  const params=new URLSearchParams(location.search);const requestedTopic=params.get('topic');if(Object.hasOwn(LiteratureTopics.labels,requestedTopic))activeTopic=requestedTopic;
