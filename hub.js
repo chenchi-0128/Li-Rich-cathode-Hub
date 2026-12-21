@@ -172,6 +172,13 @@ let active
 function plain(s){return String(s||'').replace(/<[^>]*>/g,'')}
 async function cross(d){return (await get('https://api.crossref.org/works/'+U(d))).message}
 function doiKey(d){return String(d||'').toLowerCase().replace(/^https?:\/\/doi\.org\//,'').trim()}
+function usableAbstract(s,doi){
+ const summary=String(s||'').trim()
+ if(summary.length<75||summary.split(/\s+/).length<10)return ''
+ // Some RSC feeds supply one-line graphical TOC captions rather than abstracts.
+ if(doi.startsWith('10.1039/')&&(summary.length<425||/^(graphical abstract|table of contents|toc graphic)\b/i.test(summary)))return ''
+ return summary
+}
 function translatedAbstract(x){
  if(!x.zhAbstract)return ''
  const t=x.abstractTranslation
@@ -181,10 +188,10 @@ async function detail(i){
  let x=active=results[i]
  popup('<h3>'+E(x.title)+'</h3>'+titleLine(x)+'<p>'+E(names(x).join(', '))+'</p>'+link('https://doi.org/'+x.doi,x.doi)+' · '+E(x.source)+' · '+E(x.date)+' · '+E(x.journal)+' · 引用 '+(x.cites??'—')+' '+pdfLinks(x)+'<p>'+E(x.note)+' '+link(x.ref,'机构报道')+'</p><p>'+E(x.via)+' '+E(x.tags)+'</p>'+supplementalLinks(x,true)+translatedAbstract(x)+'<h4>原文摘要</h4><div id="abs">读取摘要中…</div>')
  const doi=doiKey(x.doi)
- let s=x.abstract,a=x.abstractSource
- if(!s)try{const r=(await get('https://www.ebi.ac.uk/europepmc/webservices/rest/search?resultType=core&format=json&query='+U('DOI:"'+x.doi+'"'))).resultList.result.find(y=>doiKey(y.doi)===doi&&y.abstractText);s=plain(r?.abstractText);if(s)a='Europe PMC'}catch{}
- if(!s)try{const r=await cross(x.doi);if(doiKey(r.DOI)===doi){s=plain(r.abstract).replace(/^\s*Abstract\s*/i,'');if(s)a='Crossref'}}catch{}
- if(!s)try{const r=await get('https://api.openalex.org/works/https://doi.org/'+x.doi);if(doiKey(r.doi)===doi){const inv=r.abstract_inverted_index||{};s=Object.entries(inv).flatMap(([w,pos])=>pos.map(i=>[i,w])).sort((a,b)=>a[0]-b[0]).map(a=>a[1]).join(' ');if(s)a='OpenAlex'}}catch{}
+ let s=usableAbstract(x.abstract,doi),a=x.abstractSource
+ if(!s)try{const r=(await get('https://www.ebi.ac.uk/europepmc/webservices/rest/search?resultType=core&format=json&query='+U('DOI:"'+x.doi+'"'))).resultList.result.find(y=>doiKey(y.doi)===doi&&y.abstractText);s=usableAbstract(plain(r?.abstractText),doi);if(s)a='Europe PMC'}catch{}
+ if(!s)try{const r=await cross(x.doi);if(doiKey(r.DOI)===doi){s=usableAbstract(plain(r.abstract).replace(/^\s*Abstract\s*/i,''),doi);if(s)a='Crossref'}}catch{}
+ if(!s)try{const r=await get('https://api.openalex.org/works/https://doi.org/'+x.doi);if(doiKey(r.doi)===doi){const inv=r.abstract_inverted_index||{};s=usableAbstract(Object.entries(inv).flatMap(([w,pos])=>pos.map(i=>[i,w])).sort((a,b)=>a[0]-b[0]).map(a=>a[1]).join(' '),doi);if(s)a='OpenAlex'}}catch{}
  if(active!==x||!$('abs'))return
  x.abstract=s||'';x.abstractSource=a;x.key+=norm(x.abstract)
  const local=s&&!x.zhAbstract&&typeof Translator!=='undefined'
