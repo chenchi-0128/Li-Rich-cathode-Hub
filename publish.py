@@ -10,7 +10,7 @@ def apply(rows,job):
         rows.remove(old)
         return rows
     if job['action']!='save': raise ValueError('Invalid action')
-    y={k:x.get(k,'').strip() for k in ['title','authors','journal','year','tags','note','pdf']}
+    y={k:x.get(k,'').strip() for k in ['title','authors','journal','year','tags','note','pdf','zh','date','abstract','zhAbstract']}
     if not y['title'] or not re.fullmatch(r'\d{4}',y['year']) or any(len(v)>5000 for v in y.values()): raise ValueError('Invalid fields')
     if y['pdf'] and not (y['pdf'].startswith('https://') and urllib.parse.urlsplit(y['pdf']).hostname): raise ValueError('Invalid PDF')
     y.update(doi=doi,added=old['added'] if old else datetime.datetime.now(datetime.timezone.utc).date().isoformat())
