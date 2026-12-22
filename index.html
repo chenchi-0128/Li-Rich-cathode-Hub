@@ -1,15 +1,156 @@
-<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Li-Rich cathode Hub｜富锂锰基文献数据库</title>
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Li-Rich cathode Hub｜富锂锰基文献数据库</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f4f6f7;color:#152f41;font:15px/1.65 system-ui,"Microsoft Yahei",sans-serif}main,header{max-width:1280px;margin:auto;padding:0 4%}header,.row,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding-block:20px}strong{font-size:20px;margin-right:auto}strong b{background:#087567;color:white;padding:6px;border-radius:10px}a{color:#047263;text-decoration:none}a:hover{text-decoration:underline}button,input,select,textarea{font:inherit;border:1px solid #d5dfe3;background:white;color:inherit;padding:8px 13px;border-radius:8px;max-width:100%}button,select,summary{cursor:pointer}button:hover,button.on,.primary{background:#086f61;color:white;border-color:#086f61}section{background:linear-gradient(110deg,#10283a,#104b52);border-radius:18px;color:white;padding:30px 4%;position:relative;overflow:hidden}section small{letter-spacing:3px;color:#8ce5c7}h1{font-size:clamp(23px,3vw,34px);margin:7px 0 15px}section .row{gap:26px;position:relative}section b{font-size:24px;color:#93e5c7;margin-right:6px}svg{position:absolute;right:-20px;top:-35px;width:42%;height:145%;opacity:.65}nav{margin:18px 0}nav button{font-weight:600;background:none;border:0;padding:10px 16px}#q{flex:1;min-width:190px}#layout{display:grid;grid-template-columns:265px 1fr;gap:20px;margin:18px 0}aside,article,details,.panel{background:white;border:1px solid #dfe6ea;padding:20px;border-radius:14px;margin-bottom:12px;min-width:0}aside{max-height:85vh;overflow:auto;position:sticky;top:10px;padding:12px}aside button{display:block;width:100%;text-align:left;margin:3px 0;border:none;font-size:13px}aside b{float:right}aside i{display:block;background:#93dbca;height:3px;margin-top:5px}h3{margin:10px 0;font:600 19px/1.4 Georgia,serif}article{overflow-wrap:anywhere}article p{font-size:14px;color:#506675}article button{padding:5px 10px;font-size:14px}.tag{color:#036656;background:#e4f5ef;border-radius:5px;padding:3px 8px;font-size:13px}small,#info{color:#586e7d}#list{min-width:0}summary{font-weight:600}dialog{border:none;border-radius:18px;width:min(760px,96%);color:inherit;padding:26px;overflow-wrap:anywhere}dialog::backdrop{background:#10283a99}dialog p{white-space:pre-wrap}label{display:block;margin:10px 0}label input,textarea{width:100%}textarea{height:100px}footer{margin:28px 0}#info{margin:10px 0}.right{margin-left:auto}#tools{margin-top:12px}#tools[hidden]{display:none}#side[hidden]{display:none!important}button:disabled{opacity:.5} 
-h3 sub,h3 sup,.zh-title sub,.zh-title sup{line-height:0}
-.card-abstract{margin:12px 0;padding:10px 12px;border-left:3px solid #26917b;background:#f4faf8;border-radius:4px 8px 8px 4px}.card-abstract h4{margin:0 0 4px;color:#245b51;font-size:14px}.card-abstract p{margin:0;white-space:pre-wrap;line-height:1.75;color:#263f4c}.card-abstract small{display:block;margin-top:5px}.card-abstract.is-pending{background:#f6f8f9;border-color:#cddbe0}.card-abstract.is-pending p{color:#596a75}
-@media(max-width:780px){#layout{display:block}aside{position:static;max-height:210px}svg{opacity:.18;width:70%}section .row{gap:10px}nav{gap:2px}nav button{padding:7px}article{padding:14px}header strong{width:100%}select{font-size:14px}}
-#search-form{margin:0}#year-filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#year-filters[hidden],#year-error[hidden]{display:none}#year-filters label{margin:0}#year-error{color:#a12727;margin:8px 0 0}.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}#q{width:auto}#keyword-controls{flex:1 1 270px;min-width:0;flex-wrap:nowrap}#keyword-controls #q{min-width:0;width:0}#keyword-search{white-space:nowrap;flex:none}@media(max-width:780px){#keyword-controls{flex:1 1 100%}#year-filters{flex:1 1 100%}}
-#topic-filters{margin-top:12px}#topic-filters[hidden]{display:none}#topic-filters button{white-space:nowrap}#topic-filters small{margin-right:2px}#facet-filters{margin-top:8px}#facet-filters[hidden]{display:none}#facet-filters select{max-width:100%;min-width:145px}#facet-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.facet-chip{font-size:12px;padding:5px 8px;background:#e8f4f2;color:#17625b}.paper-facets{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:6px 0;color:#526979}.paper-facets>span{display:flex;gap:5px;flex-wrap:wrap}.facet-tag{font-size:11px;background:#edf3f4;color:#526979;padding:2px 6px;border-radius:4px}.topic-pill{background:#e8eef5;color:#264957}
-</style>
-<header><strong><b>Li⁺</b>　Li-Rich cathode Hub</strong><a href="#weekly">订阅月报</a><button onclick="change(3)">☆ 我的收藏</button></header>
-<main><section><svg viewBox="0 0 400 240" aria-hidden="true"><defs><pattern id="grid" width="72" height="42" patternUnits="userSpaceOnUse"><path d="M0 0H72L0 42H72Z" fill="none" stroke="#92daca" stroke-width="1"/><circle cx="36" cy="21" r="8" fill="#aaf3d9"/><circle cx="0" cy="0" r="10" fill="#ffc47d"/></pattern></defs><rect width="480" height="400" fill="url(#grid)" transform="rotate(-16 170 130)"/></svg><small>Li₂MnO₃　 /　 LITERATURE ATLAS</small><h1>富锂锰基文献数据库</h1><div id="stats" class="row">正在载入文献…</div></section>
-<nav id="tabs"></nav>
+:root {
+  color-scheme: light;
+  --ink: #202024;
+  --muted: #65636d;
+  --line: #dedce2;
+  --light: #f7f6f9;
+  --accent: #643c8f;
+  --accent-dark: #4a266e;
+  --accent-soft: #f2edf8;
+  --serif: Georgia, "Noto Serif SC", "Songti SC", SimSun, serif;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: #fff; color: var(--ink); font: 15px/1.65 var(--sans); }
+header, main { width: min(100% - 72px, 1240px); margin-inline: auto; }
+header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px 24px; padding: 21px 0 17px; border-bottom: 1px solid var(--ink); }
+.masthead { display: flex; align-items: center; gap: 12px; }
+.brand-mark { display: grid; place-items: center; width: 43px; height: 43px; color: var(--accent); border: 1px solid var(--accent); font: italic 23px/1 var(--serif); }
+.wordmark { font: 700 clamp(24px, 3vw, 35px)/1.07 var(--serif); letter-spacing: -.8px; }
+.masthead small { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 1.65px; margin-top: 5px; }
+.header-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; }
+.header-actions button { padding: 5px 10px; }
+a { color: var(--accent); text-decoration: none; text-underline-offset: 3px; }
+a:hover { text-decoration: underline; }
+small, #info { color: var(--muted); font-size: 13px; }
+button, input, select, textarea { font: inherit; color: inherit; background: #fff; border: 1px solid #c9c6cf; border-radius: 2px; padding: 8px 12px; max-width: 100%; }
+button, select, summary { cursor: pointer; }
+button { transition: background-color .12s, border-color .12s, color .12s; }
+button:hover:not(:disabled) { color: var(--accent-dark); border-color: var(--accent); background: var(--accent-soft); }
+button.on, button.primary, .primary { color: #fff; background: var(--accent); border-color: var(--accent); }
+button.on:hover:not(:disabled),button.primary:hover:not(:disabled) { color: #fff; background: var(--accent-dark); border-color: var(--accent-dark); }
+button:disabled { color: #77747c; opacity: .52; cursor: default; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.row, nav { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.hero { padding: 30px 0 20px; border-bottom: 1px solid var(--line); }
+.hero .eyebrow { color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; }
+h1 { margin: 6px 0 15px; font: 700 clamp(27px, 4vw, 40px)/1.24 var(--serif); letter-spacing: -.5px; }
+#stats { display: flex; align-items: center; flex-wrap: wrap; gap: 9px 24px; }
+#stats span { display: flex; align-items: baseline; gap: 7px; color: var(--muted); font-size: 13px; white-space: nowrap; }
+#stats b { color: var(--ink); font: 700 21px/1.2 var(--serif); font-variant-numeric: tabular-nums; }
+#stats span:first-child b { color: var(--accent); }
+nav { gap: 5px 24px; border-bottom: 1px solid var(--ink); margin: 0 0 20px; }
+nav button { background: transparent; padding: 13px 3px 11px; font-weight: 650; color: var(--ink); border: 0; border-radius: 0; border-bottom: 3px solid transparent; }
+nav button.on, nav button.on:hover:not(:disabled) { background: transparent; color: var(--accent-dark); border-color: var(--accent); }
+nav button:hover:not(:disabled) { background: transparent; color: var(--accent); }
+#search-form { margin: 0; gap: 10px; }
+#keyword-controls { flex: 1 1 310px; flex-wrap: nowrap; gap: 0; }
+#q { flex: 1; width: 0; min-width: 0; border-right: 0; border-radius: 2px 0 0 2px; min-height: 43px; }
+#keyword-search { flex: none; border-radius: 0 2px 2px 0; min-height: 43px; padding-inline: 21px; font-weight: 600; }
+#year-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+#year-filters label { margin: 0; font-size: 13px; color: var(--muted); }
+#year-error { color: #932b54; margin: 8px 0 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#topic-filters { margin-top: 15px; padding-top: 12px; border-top: 1px solid var(--line); }
+#topic-filters small, #facet-filters .row>small { font-weight: 600; margin-right: 4px; }
+#topic-filters button { white-space: nowrap; padding: 6px 11px; font-size: 13px; }
+#facet-filters { margin-top: 9px; }
+#facet-filters select { min-width: 145px; font-size: 13px; }
+#facet-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+#facet-chips:empty { display: none; }
+.facet-chip { font-size: 12px; padding: 5px 8px; color: var(--accent-dark); background: var(--accent-soft); border-color: #dfd4e9; }
+#tools { margin-top: 12px; }
+#info { padding: 11px 0 0; margin: 0; }
+#layout { display: grid; grid-template-columns: minmax(210px, 260px) minmax(0, 1fr); align-items: start; gap: 32px; margin: 12px 0 30px; }
+#list { min-width: 0; }
+aside { min-width: 0; position: sticky; top: 10px; max-height: 84vh; overflow: auto; border-right: 1px solid var(--line); padding: 4px 16px 10px 0; scrollbar-color: #c8c0ce transparent; scrollbar-width: thin; }
+aside>small { display: block; font-weight: 700; color: var(--ink); margin: 0 0 8px; }
+aside button { display: block; width: 100%; margin: 0; padding: 8px 7px; font-size: 13px; text-align: left; border: 0; border-bottom: 1px solid #efedf0; border-radius: 0; line-height: 1.45; overflow-wrap: anywhere; }
+aside button.on, aside button.on:hover:not(:disabled) { color: var(--accent-dark); background: var(--accent-soft); border-color: var(--accent-soft); }
+aside button b { float: right; padding-left: 6px; font-variant-numeric: tabular-nums; }
+aside i { display: block; background: #b7a4cd; height: 2px; margin-top: 6px; }
+#side[style*="flex"] { padding: 10px 0 15px !important; border-bottom: 1px solid var(--line) !important; margin-bottom: 0; gap: 6px !important; }
+#side[style*="flex"]>small { margin: 0 6px 0 0; }
+#side[style*="flex"] button { border-color: #dad5e1 !important; border-radius: 2px; padding: 5px 9px; }
+#side[style*="flex"] button.on { border-color: var(--accent) !important; }
+article { min-width: 0; padding: 23px 0 24px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+article:first-child { padding-top: 15px; }
+article .row { gap: 6px 12px; }
+article h3 { margin: 10px 0 7px; font: 700 clamp(20px, 2.45vw, 27px)/1.31 var(--serif); letter-spacing: -.15px; color: var(--ink); }
+article h3, article .zh-title, article>p, article .card-abstract { max-width: 105ch; }
+article p { color: var(--muted); font-size: 14px; margin: 7px 0; }
+.zh-title { font-weight: 600; font-size: 16px; color: var(--ink); margin: 5px 0; }
+.tag { color: var(--accent-dark); font-size: 12px; font-weight: 650; padding: 0; background: transparent; }
+.tag + .tag, .topic-pill { font-weight: 500; border-left: 1px solid var(--line); padding-left: 9px; color: var(--muted); }
+.topic-pill { color: var(--accent-dark); }
+article>div.row:last-child { margin-top: 13px; }
+article>div.row:last-child a { font-size: 14px; font-weight: 550; }
+article button { padding: 5px 9px; font-size: 13px; }
+article button.on { background: var(--accent-soft); border-color: #d7c8e5; color: var(--accent-dark); }
+.card-abstract { margin: 15px 0 0; padding: 0 0 0 13px; border-left: 2px solid #bba8d1; background: transparent; }
+.card-abstract h4 { margin: 0 0 4px; color: var(--accent-dark); font-size: 13px; font-weight: 700; }
+.card-abstract p { margin: 0; white-space: pre-wrap; line-height: 1.8; color: #343239; font-size: 15px; }
+.card-abstract small { display: block; margin-top: 6px; font-size: 12px; }
+.card-abstract.is-pending { border-color: var(--line); }
+.card-abstract.is-pending p { color: var(--muted); }
+.paper-facets { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 7px 0; }
+.paper-facets>span { display: flex; flex-wrap: wrap; gap: 5px; }
+.facet-tag { font-size: 11px; color: #514d58; background: var(--light); padding: 2px 6px; border: 1px solid #ebe8ee; border-radius: 2px; }
+h3 sub,h3 sup,.zh-title sub,.zh-title sup { line-height: 0; }
+#list>button { margin: 20px 0; min-width: 140px; }
+details,.panel { background: var(--light); border: 1px solid var(--line); padding: 17px 20px; margin-bottom: 12px; min-width: 0; }
+summary { font-weight: 650; }
+dialog { width: min(760px, 94%); max-height: 90vh; overflow: auto; border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 2px; color: inherit; padding: 26px; overflow-wrap: anywhere; }
+dialog::backdrop { background: #21202780; }
+dialog p { white-space: pre-wrap; }
+dialog h3 { font: 700 25px/1.32 var(--serif); }
+label { display: block; margin: 10px 0; }
+label input,textarea { width: 100%; }
+textarea { min-height: 100px; }
+footer { margin: 28px 0 40px; padding-top: 14px; border-top: 1px solid var(--line); }
+.right { margin-left: auto; }
+@media (max-width: 900px) {
+  header,main { width: calc(100% - 40px); }
+  #keyword-controls { flex-basis: 100%; }
+  #layout { gap: 22px; grid-template-columns: minmax(175px, 215px) minmax(0, 1fr); }
+}
+@media (max-width: 650px) {
+  header,main { width: calc(100% - 32px); }
+  .brand-mark { width: 34px; height: 34px; font-size: 19px; }
+  .masthead { gap: 9px; }
+  header { padding-block: 14px; gap: 10px; }
+  .header-actions { gap: 12px; font-size: 13px; }
+  .wordmark { font-size: 24px; letter-spacing: -.5px; }
+  .masthead small { font-size: 9px; letter-spacing: 1px; }
+  .hero { padding: 22px 0 16px; }
+  #stats { gap: 8px 16px; }
+  #stats b { font-size: 18px; }
+  #stats span { font-size: 12px; gap: 5px; }
+  nav { gap: 0 13px; margin-bottom: 16px; }
+  nav button { font-size: 14px; padding: 10px 2px 8px; }
+  #year-filters { flex: 1 1 100%; }
+  #facet-filters select { flex: 1 1 140px; }
+  #layout { display: block; }
+  aside { position: static; max-height: 200px; border-right: 0; border-bottom: 1px solid var(--line); padding: 4px 0 12px; margin-bottom: 8px; }
+  article h3 { font-size: 22px; }
+  article { padding-block: 18px; }
+  article .row { gap: 6px 9px; }
+  .card-abstract { padding-left: 10px; }
+  .card-abstract p { font-size: 14px; }
+  dialog { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style></head>
+<body>
+<header>
+  <div class="masthead"><span class="brand-mark" aria-hidden="true">Li⁺</span><div><div class="wordmark">Li-Rich cathode Hub</div><small>Research literature database</small></div></div>
+  <div class="header-actions"><a href="#weekly">订阅月报</a><button type="button" onclick="change(3)">☆ 我的收藏</button></div>
+</header>
+<main><section class="hero" aria-labelledby="page-title"><div class="eyebrow">Li₂MnO₃ / Lithium-rich cathodes</div><h1 id="page-title">富锂锰基文献数据库</h1><div id="stats" class="row">正在载入文献…</div></section>
+<nav id="tabs" aria-label="主要栏目"></nav>
 <form id="search-form" class="row" role="search" aria-label="文献搜索">
  <div class="row" id="keyword-controls"><label class="sr-only" for="q">关键词</label><input type="search" id="q" placeholder="搜索题名、作者、DOI、化学式或关键词"><button type="submit" class="primary" id="keyword-search">搜索</button></div>
  <div id="year-filters" hidden role="group" aria-label="发表年份范围">
@@ -34,4 +175,4 @@ h3 sub,h3 sup,.zh-title sub,.zh-title sup{line-height:0}
 <details id="weekly"><summary>订阅每月文献更新 · GitHub / Atom</summary>在 <a href="https://github.com/chenchi-0128/Li-Rich-cathode-Hub">GitHub 仓库</a> 选择 Watch → Custom → Releases，接收上一个自然月的候选文献与新增精选。每月 1 日汇总，按北京时间。<a href="https://github.com/chenchi-0128/Li-Rich-cathode-Hub/releases.atom">复制或打开 Atom 地址</a></details>
 <footer><small id="status"></small><br><small>自动检索结果可能存在误收或漏收。引用次数按各题录来源显示。收藏、关注及个人核对记录只保存在当前浏览器。</small></footer></main>
 <dialog id="modal"><form method="dialog"><button style="float:right">关闭 ×</button></form><div id="body"></div></dialog>
-<script src="topics.js?v=research-facets1"></script><script src="title-format.js?v=title1"></script><script src="hub.js?v=scope971-3466-facets1"></script></html>
+<script src="topics.js?v=research-facets1"></script><script src="title-format.js?v=title1"></script><script src="hub.js?v=scope971-3466-facets1"></script></body></html>
