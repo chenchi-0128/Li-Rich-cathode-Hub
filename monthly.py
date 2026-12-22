@@ -4,8 +4,12 @@ month=sys.argv[1]
 journals={j.casefold() for j in read('config.json')['weekly']}
 titles={k:v for f in glob.glob('titles*.json') for k,v in read(f).items()}
 records={}
+from pathlib import Path
+review=read("scope-review.json").get("records",{}) if Path("scope-review.json").exists() else {}
+removed={d.lower() for d,row in review.items() if row.get("status") in ("exclude","hold")}
 for f in sorted(glob.glob('part*.json')+glob.glob('extra*.json')+glob.glob('archive*.json'))+['updates.json','papers.json']:
  for x in read(f):
+  if x["doi"].lower() in removed: continue
   if (x.get('date','').startswith(month+'-') and x.get('journal','').casefold().split(' (')[0] in journals) or x.get('added','').startswith(month+'-'):
    records[x['doi']]=x
 with open('digest.md','w',encoding='utf8') as out:
