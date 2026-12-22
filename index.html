@@ -145,11 +145,34 @@ footer { margin: 28px 0 40px; padding-top: 14px; border-top: 1px solid var(--lin
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 .paper-title-link { color: inherit; text-decoration: none; }
 .paper-title-link:hover, .paper-title-link:focus-visible { color: var(--accent-dark); text-decoration: underline; text-underline-offset: 3px; }
+
+.rank { color: var(--accent-dark); font-size: 13px; }
+.hero { padding: 22px 0 16px; }
+h1 { margin-bottom: 12px; }
+article { padding-block: 20px; }
+article .paper-facets { margin-block: 5px; }
+.site-notes { margin-top: 8px; padding: 5px 0; border: 0; background: transparent; color: var(--muted); font-size: 13px; }
+.site-notes summary { font-weight: 500; }
+#citation-dialog { width: min(700px,94%); }
+#citation-dialog h3 { margin: 0 75px 14px 0; font: 700 25px/1.3 var(--serif); }
+.citation-close { float: right; }
+.citation-close button { padding: 5px 9px; font-size: 13px; }
+.citation-paper { font-weight: 600; font-size: 16px; }
+.citation-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); margin: 5px 0 15px; }
+.citation-downloads,.citation-controls,.citation-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-block: 12px; }
+.citation-controls label { display: inline-block; font-size: 13px; color: var(--muted); }
+.citation-controls select { flex: 1 1 190px; min-width: 0; }
+#cite-number { width: 75px; }
+.citation-preview { padding: 14px 16px; border-left: 2px solid var(--accent); background: var(--light); font: 16px/1.7 var(--serif); overflow-wrap: anywhere; }
+.citation-warning { font-size: 13px; color: #854d21; }
+.citation-note { display: block; font-size: 12px; line-height: 1.6; margin-top: 14px; }
+#cite-status { color: var(--accent-dark); font-size: 13px; }
+@media(max-width:650px){ #citation-dialog .citation-downloads button{flex:1 1 130px} #cite-number{width:62px} }
 </style></head>
 <body>
 <header>
-  <div class="masthead"><span class="brand-mark" aria-hidden="true">Li⁺</span><div><div class="wordmark">Li-Rich cathode Hub</div><small>Research literature database</small></div></div>
-  <div class="header-actions"><a href="#weekly">订阅月报</a><button type="button" onclick="change(3)">☆ 我的收藏</button></div>
+  <div class="masthead"><span class="brand-mark" aria-hidden="true">Li⁺</span><div><div class="wordmark">Li-Rich cathode Hub</div></div></div>
+  <div class="header-actions"><a href="#weekly">订阅月报</a></div>
 </header>
 <main><section class="hero" aria-labelledby="page-title"><div class="eyebrow">Li₂MnO₃ / Lithium-rich cathodes</div><h1 id="page-title">富锂锰基文献数据库</h1><div id="stats" class="row">正在载入文献…</div></section>
 <nav id="tabs" aria-label="主要栏目"></nav>
@@ -166,7 +189,7 @@ footer { margin: 28px 0 40px; padding-top: 14px; border-top: 1px solid var(--lin
 <p id="year-error" role="status" hidden></p>
 <div class="row" id="topic-filters" role="group" aria-label="研究主题" hidden></div>
 <div id="facet-filters" hidden><div class="row" aria-label="文献交叉筛选">
- <small>交叉筛选（可多选）</small>
+ <small>交叉筛选</small>
  <select id="facet-materials" aria-label="材料体系"></select>
  <select id="facet-research" aria-label="研究标签"></select>
  <select id="facet-method" aria-label="表征或计算手段"></select>
@@ -175,6 +198,8 @@ footer { margin: 28px 0 40px; padding-top: 14px; border-top: 1px solid var(--lin
 <div class="row" id="tools" hidden></div><div id="info" aria-live="polite"></div>
 <div id="layout"><aside id="side"></aside><div id="list">正在读取索引…</div></div>
 <details id="weekly"><summary>订阅每月文献更新 · GitHub / Atom</summary>在 <a href="https://github.com/chenchi-0128/Li-Rich-cathode-Hub">GitHub 仓库</a> 选择 Watch → Custom → Releases，接收上一个自然月的候选文献与新增精选。每月 1 日汇总，按北京时间。<a href="https://github.com/chenchi-0128/Li-Rich-cathode-Hub/releases.atom">复制或打开 Atom 地址</a></details>
-<footer><small id="status"></small><br><small>自动检索结果可能存在误收或漏收。引用次数按各题录来源显示。收藏、关注及个人核对记录只保存在当前浏览器。</small></footer></main>
+<footer><small id="status"></small><br><details class="site-notes"><summary>数据库说明</summary><small>检索结果仍可能存在误收或漏收；引用次数来自各题录来源。中文要点为原摘要或论文内容的归纳，非完整译文；译稿和来源详情见题录。作者匹配以单位及标识为线索。收藏、关注和个人核对记录保存在当前浏览器中。</small></details></footer></main>
 <dialog id="modal"><form method="dialog"><button style="float:right">关闭 ×</button></form><div id="body"></div></dialog>
-<script src="topics.js?v=research-facets1"></script><script src="title-format.js?v=title1"></script><script src="hub.js?v=editorial-title-links1"></script></body></html>
+<dialog id="citation-dialog" aria-label="引用文献"><form method="dialog" class="citation-close"><button type="submit">关闭 ×</button></form><div id="citation-content"></div></dialog>
+<script src="topics.js?v=research-facets1"></script><script src="title-format.js?v=title1"></script><script src="citations.js?v=reference1"></script><script src="hub.js?v=editorial-citation1"></script></body></html>
+
