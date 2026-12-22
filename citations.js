@@ -158,14 +158,16 @@ const LiteratureCitations = (() => {
   box.innerHTML='<h3 id="citation-title">引用文献</h3><p class="citation-paper">'+titleRich(m.titleMarkup)+'</p><div class="citation-meta"><span>'+esc(m.journal||m.publisher)+'</span><span>'+esc(m.year)+'</span><small>'+esc(m.source)+'</small></div>'+
    (warn.length?'<p class="citation-warning">'+warn.map(esc).join(' ')+'</p>':'')+
    '<div class="citation-downloads"><button type="button" id="cite-ris">下载 RIS (.ris)</button><button type="button" id="cite-enw">下载 EndNote (.enw)</button></div>'+
-   '<div class="citation-controls"><label for="cite-style">引文格式</label><select id="cite-style"><option value="nature">Nature</option><option value="gb2025">毕业论文 · GB/T 7714—2025</option><option value="gb2015">毕业论文 · GB/T 7714—2015（旧版）</option></select><label for="cite-number">序号</label><input id="cite-number" type="number" min="1" max="99999" value="1"></div>'+
-   '<div id="cite-preview" class="citation-preview" tabindex="0"></div><div class="citation-actions"><button type="button" id="cite-copy" class="primary">复制引用</button><button type="button" id="cite-txt">下载 TXT</button><span id="cite-status" role="status" aria-live="polite"></span></div>'+
-   '<small class="citation-note">序号可按正文引用顺序修改。毕业论文请以学校模板为准；EndNote 导入选 EndNote Import，RIS 可用 Reference Manager (RIS)。</small>'
+   '<div class="citation-controls"><label for="cite-number">引用序号</label><input id="cite-number" type="number" min="1" max="99999" value="1"><button type="button" id="cite-txt">下载全部引文 TXT</button></div>'+
+   '<div class="citation-formats">'+
+   [['nature','Nature'],['gb2025','GB/T 7714—2025（现行国标）'],['gb2015','GB/T 7714—2015（旧版国标）']].map(([key,label])=>'<section class="citation-format" aria-labelledby="cite-label-'+key+'"><div class="citation-format-head"><h4 id="cite-label-'+key+'">'+label+'</h4><span class="citation-copy-status" id="cite-status-'+key+'" role="status" aria-live="polite"></span><button type="button" class="citation-copy" id="cite-copy-'+key+'" aria-label="复制 '+label+'">复制</button></div><div id="cite-preview-'+key+'" class="citation-preview" tabindex="0"></div></section>').join('')+'</div>'+
+   '<small class="citation-note">序号按正文引用顺序修改。毕业论文以学校模板为准；EndNote 导入选 EndNote Import，RIS 可用 Reference Manager (RIS)。</small>'
   const el=id=>document.getElementById(id)
-  let value
-  const update=()=>{const num=Math.max(1,Math.min(99999,Math.floor(Number(el('cite-number').value)||1)));const style=el('cite-style').value;value=style==='nature'?nature(m,num):gb(m,num,style==='gb2015');el('cite-preview').innerHTML=value.html;el('cite-status').textContent=''}
-  el('cite-style').onchange=update;el('cite-number').oninput=update;el('cite-ris').onclick=()=>download(ris(m),'ris',m);el('cite-enw').onclick=()=>download(enw(m),'enw',m);el('cite-txt').onclick=()=>download(value.text+'\r\n','txt',m)
-  el('cite-copy').onclick=async()=>{el('cite-status').textContent=(await copyReference(value,el('cite-preview')))?'已复制':'已选中，请手动复制'}
+  const keys=['nature','gb2025','gb2015']
+  let values={}
+  const update=()=>{const num=Math.max(1,Math.min(99999,Math.floor(Number(el('cite-number').value)||1)));values={nature:nature(m,num),gb2025:gb(m,num,false),gb2015:gb(m,num,true)};for(const key of keys){el('cite-preview-'+key).innerHTML=values[key].html;el('cite-status-'+key).textContent=''}}
+  el('cite-number').oninput=update;el('cite-ris').onclick=()=>download(ris(m),'ris',m);el('cite-enw').onclick=()=>download(enw(m),'enw',m);el('cite-txt').onclick=()=>download('Nature\r\n'+values.nature.text+'\r\n\r\nGB/T 7714-2025\r\n'+values.gb2025.text+'\r\n\r\nGB/T 7714-2015\r\n'+values.gb2015.text+'\r\n','txt',m)
+  for(const key of keys)el('cite-copy-'+key).onclick=async()=>{el('cite-status-'+key).textContent=(await copyReference(values[key],el('cite-preview-'+key)))?'已复制':'已选中，请手动复制'}
   update()
  }
  return {open,normalize,fromCrossref,fromDataCite,fromEpmc,nature,gb,ris,enw}
