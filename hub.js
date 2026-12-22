@@ -271,6 +271,7 @@ function translatedAbstract(x,compact=false){
  return '<p>'+E(zh)+'</p>'+(t?'<small>'+(compact?(/待人工|未校|待核/.test(t.method||'')?'待审校 · ':''):E(t.method)+' · ')+link(t.url,'来源')+' '+link(t.license?.replace(/^http:/,'https:'),'许可')+'</small>':x.mtAbs?'<small>浏览器机译，待人工核对</small>':'')
 }
 function abstractHeading(x){
+ if(x.relatedRecord&&!x.zhAbstract&&!x.mtAbs&&!x.zhHighlights)return '相关文献'
  return !x.zhAbstract&&!x.mtAbs&&x.zhHighlights?'中文要点':'中文摘要'
 }
 function abstractContent(x,compact=false){
@@ -281,6 +282,7 @@ function inlineAbstract(x){
  return '<div class="card-abstract'+(ready?'':' is-pending')+'"><h4>'+abstractHeading(x)+'</h4>'+abstractContent(x,true)+'</div>'
 }
 function pendingAbstract(x){
+ if(x.relatedRecord){const r=x.relatedRecord;return '<p>'+E(r.kind)+' · '+link('https://doi.org/'+r.doi,'正式论文')+' '+'<a href="?q='+encodeURIComponent(r.doi)+'">站内中文内容</a></p>'}
  return '<p>'+((x.abstractFound||x.abstractPrivate)?'中文内容待补充。':x.abstractChecked?'暂未找到可核实的原摘要。':'中文内容待核实。')+'</p>'
 }
 async function sourceAbstract(x){
@@ -321,12 +323,12 @@ $('export').onclick=()=>{
  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));a.download='Li-Rich.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
 async function loadOxygen(){
- const files=['flags.json',...Array.from({length:7},(_,i)=>'extra'+i+'.json'),...Array.from({length:12},(_,i)=>'archive'+i+'.json'),'archive12.json?v=electrolyte1']
+ const files=['flags.json',...Array.from({length:7},(_,i)=>'extra'+i+'.json'),...Array.from({length:12},(_,i)=>'archive'+i+'.json?v=reference-fix1'),'archive12.json?v=electrolyte1']
  return Promise.all(files.map(async (p,i)=>{try{return await get(p)}catch{try{return await get(p+(p.includes('?')?'&':'?')+'retry=1')}catch{missing=true;return i?[]:{}}}}))
 }
 let missing=false
 async function init(){
- let [config,manual,updates,status,baseTitles,scopeTitles,electrolyteTopics,supplements,abstractTranslations,abstractState,abstractHighlights,...parts]=await Promise.all([get('config.json'),data('papers.json'),data('updates.json'),data('status.json'),data('titles.json').catch(()=>null),get('titles-expanded.json?v=electrolyte1').catch(()=>null),get('electrolyte-topics.json?v=electrolyte1').catch(()=>({})),get('supplements.json?v=si2').catch(()=>({})),get('abstracts-zh.json?v=cn3418').catch(()=>({})),get('abstracts-status.json?v=historical1990-19').catch(()=>({})),get('abstracts-highlights.json?v=historical1990-19').catch(()=>({})),...Array.from({length:9},(_,i)=>get('part'+i+'.json'))])
+ let [config,manual,updates,status,baseTitles,scopeTitles,electrolyteTopics,supplements,abstractTranslations,abstractState,abstractHighlights,...parts]=await Promise.all([get('config.json'),data('papers.json'),data('updates.json'),data('status.json'),data('titles.json').catch(()=>null),get('titles-expanded.json?v=electrolyte1').catch(()=>null),get('electrolyte-topics.json?v=electrolyte1').catch(()=>({})),get('supplements.json?v=reference-fix1').catch(()=>({})),get('abstracts-zh.json?v=cn3418').catch(()=>({})),get('abstracts-status.json?v=reference-fix1').catch(()=>({})),get('abstracts-highlights.json?v=reference-fix1').catch(()=>({})),...Array.from({length:9},(_,i)=>get('part'+i+'.json'))])
  const translated=baseTitles||scopeTitles?Object.assign(Object.create(null),baseTitles,scopeTitles):null
  J=config.journals;W=config.weekly;P=combine(mergePeople(config.people));curated=manual
  let [flags,...additions]=await loadOxygen();parts.push(...additions);let map=new Map(),titles=new Set()
