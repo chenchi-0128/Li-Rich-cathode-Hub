@@ -171,7 +171,7 @@ function classificationLine(x,detail=false){
 const paperYear=x=>Number(String(x.date??'').match(/^(\d{4})(?:-|$)/)?.[1]||String(x.year??'').match(/^\d{4}$/)?.[0]||0)
 function initYearFilters(){
  const dated=rows.map(paperYear).filter(y=>y>0)
- const first=Math.min(2000,...dated),last=Math.max(2026,...dated)
+ const first=Math.min(1990,...dated),last=Math.max(2026,...dated)
  const options=Array.from({length:last-first+1},(_,i)=>'<option value="'+(last-i)+'">'+(last-i)+'</option>').join('')
  const onFilter=()=>{limit=12;render()}
  for(const id of ['year-from','year-to']){
@@ -326,7 +326,7 @@ async function loadOxygen(){
 }
 let missing=false
 async function init(){
- let [config,manual,updates,status,baseTitles,scopeTitles,electrolyteTopics,supplements,abstractTranslations,abstractState,abstractHighlights,...parts]=await Promise.all([get('config.json'),data('papers.json'),data('updates.json'),data('status.json'),data('titles.json').catch(()=>null),get('titles-expanded.json?v=electrolyte1').catch(()=>null),get('electrolyte-topics.json?v=electrolyte1').catch(()=>({})),get('supplements.json?v=si2').catch(()=>({})),get('abstracts-zh.json?v=cn3418').catch(()=>({})),get('abstracts-status.json?v=cn3418').catch(()=>({})),get('abstracts-highlights.json?v=cn3418').catch(()=>({})),...Array.from({length:9},(_,i)=>get('part'+i+'.json'))])
+ let [config,manual,updates,status,baseTitles,scopeTitles,electrolyteTopics,supplements,abstractTranslations,abstractState,abstractHighlights,...parts]=await Promise.all([get('config.json'),data('papers.json'),data('updates.json'),data('status.json'),data('titles.json').catch(()=>null),get('titles-expanded.json?v=electrolyte1').catch(()=>null),get('electrolyte-topics.json?v=electrolyte1').catch(()=>({})),get('supplements.json?v=si2').catch(()=>({})),get('abstracts-zh.json?v=cn3418').catch(()=>({})),get('abstracts-status.json?v=historical1990-1').catch(()=>({})),get('abstracts-highlights.json?v=historical1990-1').catch(()=>({})),...Array.from({length:9},(_,i)=>get('part'+i+'.json'))])
  const translated=baseTitles||scopeTitles?Object.assign(Object.create(null),baseTitles,scopeTitles):null
  J=config.journals;W=config.weekly;P=combine(mergePeople(config.people));curated=manual
  let [flags,...additions]=await loadOxygen();parts.push(...additions);let map=new Map(),titles=new Set()

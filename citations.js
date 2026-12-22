@@ -167,6 +167,7 @@ const LiteratureCitations = (() => {
  async function lookup(x){
   const d=canonical(x.doi);if(!d)return normalize(x)
   if(memo.has(d))return memo.get(d)
+  if(x.citationMeta?.source&&canonical(x.citationMeta.doi)===d){const n=normalize(x,x.citationMeta);memo.set(d,n);return n}
   const key=shard(d)
   if(!shardPromises.has(key))shardPromises.set(key,data('citation-meta-'+key+'.json').catch(()=>{shardPromises.delete(key);return {}}))
   const cache=await shardPromises.get(key)
