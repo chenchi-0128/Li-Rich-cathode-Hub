@@ -9,7 +9,8 @@ const classicData={"10.1038/s41467-017-02041-x":{"title":"Coupling between oxyge
 const classics=Object.fromEntries(Object.values(classicData).sort((a,b)=>b.cites-a.cites).map((x,i)=>[x.doi,i+1]))
 const modes=['最新文献','文献整理','知名研究人员','我的收藏','管理工作台','经典文献']
 const aiLabel='AI 译稿，待人工审校'
-const titleLine=x=>x.zh?'<div class="zh-title">'+LiteratureTitle.html(x.zh)+(x.zhSource?'<small> · '+E(x.zhSource)+'</small>':'')+'</div>':'<small>中文题名待补</small>'
+const paperTitleLink=(x,title)=>{const formatted=LiteratureTitle.html(title);return x.doi?'<a class="paper-title-link" target="_blank" rel="noopener noreferrer" href="https://doi.org/'+E(x.doi)+'" title="查看论文原文（新标签页）">'+formatted+'</a>':formatted}
+const titleLine=x=>x.zh?'<div class="zh-title">'+paperTitleLink(x,x.zh)+(x.zhSource?'<small> · '+E(x.zhSource)+'</small>':'')+'</div>':'<small>中文题名待补</small>'
 const names=x=>Array.isArray(x.authors)?x.authors:String(x.authors||'').split(/[,;；]/).map(s=>s.trim())
 const button=(txt,fn,on=false)=>'<button class="'+(on?'on':'')+'" onclick="'+fn+'">'+E(txt)+'</button>'
 function link(url,label){return /^https:\/\//.test(url)?'<a target="_blank" rel="noopener noreferrer" href="'+E(url)+'">'+E(label)+' ↗</a>':''}
@@ -210,7 +211,7 @@ function render(){
  $('info').textContent=(classic?'经典文献 · Crossref 被引快照 2026-12-21 · ':week?start+' 至 '+today+'（北京时间） · 已配置 '+W.length+' 本 · ':person?selected+' · 单位及标识为匹配线索 · 已核 '+results.filter(x=>match(x).status==='已核').length+' 篇 · ':admin?'仅仓库所有者可在 GitHub 发布 · ': '按期刊浏览'+(activeTopic?' · '+LiteratureTopics.labels[activeTopic]:'')+(from||to?' · '+(from&&to?from+'–'+to:from?from+' 年起':to+' 年及以前'):'')+' · ') + results.length+' 条结果'
  $('list').innerHTML=results.slice(0,classic?results.length:limit).map((x,i)=>{
  let a=person&&match(x)
- return '<article><div class="row">'+(classic?'<b style="color:#976218">被引排名 '+String(classics[x.doi.toLowerCase()]).padStart(2,'0')+'</b>':'')+'<span class="tag">'+E(x.journal)+'</span><small>'+E(x.date)+' · 引用 '+(x.cites??'—')+' · 相关度 '+x.score+'</small>'+(x.via?'<span class="tag">'+E(x.via)+'</span>':'')+(archive?'<span class="tag topic-pill">'+E(LiteratureTopics.labels[x.topic])+'</span>':'')+(x.picked?'◆ 精选':'')+'</div><h3>'+LiteratureTitle.html(x.title)+'</h3>'+titleLine(x)+'<p>'+E(names(x).join(', '))+'</p>'+(archive?classificationLine(x):'')+inlineAbstract(x)+(a?'<p>'+E(a.positions||('第 '+(a.i+1)+' / '+names(x).length+' 位'))+' · '+E(a.status)+' '+E(a.ids)+(peers(x)?' · 共同署名候选 '+E(peers(x)):'')+'</p>'+button('确认','review('+i+',1)')+button('排除','review('+i+',2)')+button('待核','review('+i+',0)'):'')+'<div class="row">'+button('题录与附件','detail('+i+')')+link('https://doi.org/'+x.doi,'原文')+pdfLinks(x)+supplementalLinks(x)+button(fav[x.doi]?'★ 已收藏':'☆ 收藏','mark('+i+')',fav[x.doi])+'</div></article>'}).join('')+(!classic&&results.length>limit?button('加载更多','limit+=12;render()'):results.length?'':reversed?'<div class="panel">请先调整年份范围。</div>':'<div class="panel">暂无匹配论文。可放宽筛选条件后再试。</div>')
+ return '<article><div class="row">'+(classic?'<b style="color:#976218">被引排名 '+String(classics[x.doi.toLowerCase()]).padStart(2,'0')+'</b>':'')+'<span class="tag">'+E(x.journal)+'</span><small>'+E(x.date)+' · 引用 '+(x.cites??'—')+' · 相关度 '+x.score+'</small>'+(x.via?'<span class="tag">'+E(x.via)+'</span>':'')+(archive?'<span class="tag topic-pill">'+E(LiteratureTopics.labels[x.topic])+'</span>':'')+(x.picked?'◆ 精选':'')+'</div><h3>'+paperTitleLink(x,x.title)+'</h3>'+titleLine(x)+'<p>'+E(names(x).join(', '))+'</p>'+(archive?classificationLine(x):'')+inlineAbstract(x)+(a?'<p>'+E(a.positions||('第 '+(a.i+1)+' / '+names(x).length+' 位'))+' · '+E(a.status)+' '+E(a.ids)+(peers(x)?' · 共同署名候选 '+E(peers(x)):'')+'</p>'+button('确认','review('+i+',1)')+button('排除','review('+i+',2)')+button('待核','review('+i+',0)'):'')+'<div class="row">'+button('题录与附件','detail('+i+')')+link('https://doi.org/'+x.doi,'原文')+pdfLinks(x)+supplementalLinks(x)+button(fav[x.doi]?'★ 已收藏':'☆ 收藏','mark('+i+')',fav[x.doi])+'</div></article>'}).join('')+(!classic&&results.length>limit?button('加载更多','limit+=12;render()'):results.length?'':reversed?'<div class="panel">请先调整年份范围。</div>':'<div class="panel">暂无匹配论文。可放宽筛选条件后再试。</div>')
 }
 let active
 function plain(s){return String(s||'').replace(/<[^>]*>/g,'')}
@@ -252,7 +253,7 @@ async function sourceAbstract(x){
 }
 async function detail(i){
  let x=active=results[i]
- popup('<h3>'+LiteratureTitle.html(x.title)+'</h3>'+titleLine(x)+'<p>'+E(names(x).join(', '))+'</p>'+link('https://doi.org/'+x.doi,x.doi)+' · '+E(x.source)+' · '+E(x.date)+' · '+E(x.journal)+' · 引用 '+(x.cites??'—')+' '+pdfLinks(x)+'<p>'+E(x.note)+' '+link(x.ref,'机构报道')+'</p><p>'+E(x.via)+' '+E(x.tags)+'</p>'+supplementalLinks(x,true)+'<h4>'+abstractHeading(x)+'</h4><div id="abs" aria-live="polite">'+abstractContent(x)+'</div>')
+ popup('<h3>'+paperTitleLink(x,x.title)+'</h3>'+titleLine(x)+'<p>'+E(names(x).join(', '))+'</p>'+link('https://doi.org/'+x.doi,x.doi)+' · '+E(x.source)+' · '+E(x.date)+' · '+E(x.journal)+' · 引用 '+(x.cites??'—')+' '+pdfLinks(x)+'<p>'+E(x.note)+' '+link(x.ref,'机构报道')+'</p><p>'+E(x.via)+' '+E(x.tags)+'</p>'+supplementalLinks(x,true)+'<h4>'+abstractHeading(x)+'</h4><div id="abs" aria-live="polite">'+abstractContent(x)+'</div>')
  if(x.zhAbstract||x.mtAbs||x.zhHighlights||(x.abstractChecked&&!x.abstractFound)||typeof Translator==='undefined')return
  const options={sourceLanguage:'en',targetLanguage:'zh'}
  let translator
