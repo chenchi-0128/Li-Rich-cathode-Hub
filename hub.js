@@ -10,7 +10,7 @@ const classics=Object.fromEntries(Object.values(classicData).sort((a,b)=>b.cites
 const modes=['最新文献','文献整理','知名研究人员','我的收藏','管理工作台','经典文献']
 const aiLabel='AI 译稿，待人工审校'
 const paperTitleLink=(x,title)=>{const formatted=LiteratureTitle.html(title);return x.doi?'<a class="paper-title-link" target="_blank" rel="noopener noreferrer" href="https://doi.org/'+E(x.doi)+'" title="查看论文原文（新标签页）">'+formatted+'</a>':formatted}
-const titleLine=(x,detail=false)=>x.zh?'<div class="zh-title">'+paperTitleLink(x,x.zh)+(detail&&x.zhSource?'<small> · '+E(x.zhSource)+'</small>':'')+'</div>':'<small>中文题名待补</small>'
+const titleLine=(x,detail=false)=>x.zh?'<div class="zh-title"'+(x.zhSource?' title="'+E(x.zhSource)+'"':'')+'>'+paperTitleLink(x,x.zh)+(detail&&x.zhSource?'<small> · '+E(x.zhSource)+'</small>':'')+'</div>':'<small>中文题名待补</small>'
 const names=x=>Array.isArray(x.authors)?x.authors:String(x.authors||'').split(/[,;；]/).map(s=>s.trim())
 const button=(txt,fn,on=false)=>'<button class="'+(on?'on':'')+'" onclick="'+fn+'">'+E(txt)+'</button>'
 function link(url,label){return /^https:\/\//.test(url)?'<a target="_blank" rel="noopener noreferrer" href="'+E(url)+'">'+E(label)+' ↗</a>':''}
@@ -32,6 +32,44 @@ function supplementalLinks(x,expanded=false){
  if(!expanded)return ' '+(files.length>1?button('SI（'+files.length+' 个附件）','detail('+results.indexOf(x)+')'):link(entry.page,'SI 官方入口'))
  const direct=files.map((f,i)=>'<li>'+link(f.url,f.name||'补充附件 '+(i+1))+'</li>').join('')
  return '<section aria-label="补充材料"><h4>补充材料（SI）</h4>'+(direct?'<ul>'+direct+'</ul>':'')+link(entry.page,'官方补充材料入口')+'</section>'
+}
+// Icon-only card controls. The paper title itself is the original-paper link.
+const cardIcons={
+ cite:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h7v7H7.5L5 18H3l1-5zM14 6h7v7h-3.5L15 18h-2l1-5z" fill="currentColor" stroke="none"/></svg>',
+ save:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3z"/></svg>',
+ pdf:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h7l5 5v5M13 3v5h5M6 3v18h12v-3M12 11v7m-3-3 3 3 3-3"/></svg>',
+ si:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 12.5l5.8-5.8a3.1 3.1 0 1 1 4.4 4.4l-8.3 8.3a5 5 0 0 1-7.1-7.1l8.4-8.4a1.8 1.8 0 0 1 2.5 2.5l-8.2 8.2a1.6 1.6 0 0 0 2.3 2.3l7.2-7.2"/></svg>'
+}
+function cardActionButton(icon,label,fn,on=false){
+ return '<button type="button" class="card-action'+(on?' is-saved':'')+'" title="'+E(label)+'" aria-label="'+E(label)+'"'+(icon==='save'?' aria-pressed="'+on+'"':'')+' onclick="'+fn+'">'+cardIcons[icon]+'</button>'
+}
+function cardPDF(x){
+ const file=String(x.file||''),pdf=String(x.pdf||'')
+ if(file&&(/^(?:https:\/\/|\.\.?\/|[A-Za-z0-9_-]+\/)/.test(file))) return '<a class="card-action pdf-action" aria-label="下载 PDF" title="下载 PDF" href="'+E(file)+'" download>'+cardIcons.pdf+'</a>'
+ if(/^https:\/\//.test(pdf))return '<a class="card-action pdf-action" aria-label="打开 PDF 下载" title="打开 PDF 下载（新标签页）" href="'+E(pdf)+'" target="_blank" rel="noopener noreferrer">'+cardIcons.pdf+'</a>'
+ return '<button type="button" class="card-action pdf-unavailable" disabled aria-label="暂无PDF" title="暂无可用 PDF">'+cardIcons.pdf+'</button>'
+}
+function cardActions(x,i){
+ const saved=!!fav[x.doi]
+ return '<div class="card-actions" role="group" aria-label="文献操作">'+cardActionButton('cite','引用','cite('+i+')')+cardActionButton('save',saved?'取消收藏':'收藏','mark('+i+')',saved)+cardPDF(x)+cardSI(x,i)+'</div>'
+}
+// SI remains accessible without restoring the removed bibliographic detail button.
+function openSI(i){
+ const x=results[i];if(!x?.si)return
+ popup('<h3>补充材料（SI）</h3><div class="zh-title">'+paperTitleLink(x,x.title)+'</div>'+supplementalLinks(x,true))
+}
+function cardSI(x,i){
+ const si=x.si;if(!si)return ''
+ const files=Array.isArray(si.files)?si.files.filter(f=>/^https:\/\//.test(f.url)):[]
+ if(files.length>1)return cardActionButton('si','SI 补充材料（'+files.length+' 个附件）','openSI('+i+')')
+ const url=files[0]?.url||si.page
+ if(!/^https:\/\//.test(url))return ''
+ const label=files.length?'SI 附件':'SI 官方入口'
+ return '<a class="card-action si-action" title="'+E(label)+'" aria-label="'+E(label)+'" href="'+E(url)+'" target="_blank" rel="noopener noreferrer">'+cardIcons.si+'</a>'
+}
+function cardExtras(x){
+ const license=x.file&&x.license?link('https://creativecommons.org/licenses/'+x.license+'/4.0/','CC '+x.license.toUpperCase()+' 4.0'):''
+ return license?'<div class="card-extras">'+license+'</div>':''
 }
 function popup(html){$('body').innerHTML=html;if(!$('modal').open)$('modal').showModal()}
 function identity(x,p){
@@ -212,7 +250,7 @@ function render(){
  $('info').textContent=(classic?'经典文献 · 被引快照 2026-12-21 · ':week?start+' 至 '+today+' · ':person?selected+' · 已核 '+results.filter(x=>match(x).status==='已核').length+' 篇 · ':admin?'仅仓库所有者可在 GitHub 发布 · ': '按期刊浏览'+(activeTopic?' · '+LiteratureTopics.labels[activeTopic]:'')+(from||to?' · '+(from&&to?from+'–'+to:from?from+' 年起':to+' 年及以前'):'')+' · ') + results.length+' 条结果'
  $('list').innerHTML=results.slice(0,classic?results.length:limit).map((x,i)=>{
  let a=person&&match(x)
- return '<article><div class="row">'+(classic?'<b class="rank">排名 '+String(classics[x.doi.toLowerCase()]).padStart(2,'0')+'</b>':'')+'<span class="tag">'+E(x.journal)+'</span><small>'+E(x.date)+(x.cites!=null?' · 引用 '+x.cites:'')+'</small>'+(archive?'<span class="tag topic-pill">'+E(LiteratureTopics.labels[x.topic])+'</span>':'')+(x.picked?'◆ 精选':'')+'</div><h3>'+paperTitleLink(x,x.title)+'</h3>'+titleLine(x)+'<p>'+E(names(x).join(', '))+'</p>'+(archive?classificationLine(x):'')+inlineAbstract(x)+(a?'<p>'+E(a.positions||('第 '+(a.i+1)+' / '+names(x).length+' 位'))+' · '+E(a.status)+'</p>'+button('确认','review('+i+',1)')+button('排除','review('+i+',2)')+button('待核','review('+i+',0)'):'')+'<div class="row">'+button('引用','cite('+i+')')+button('题录与附件','detail('+i+')')+link('https://doi.org/'+x.doi,'原文')+pdfLinks(x)+supplementalLinks(x)+button(fav[x.doi]?'★ 已收藏':'☆ 收藏','mark('+i+')',fav[x.doi])+'</div></article>'}).join('')+(!classic&&results.length>limit?button('加载更多','limit+=12;render()'):results.length?'':reversed?'<div class="panel">请先调整年份范围。</div>':'<div class="panel">暂无匹配论文。可放宽筛选条件后再试。</div>')
+ return '<article><div class="card-top"><div class="row card-meta">'+(classic?'<b class="rank">排名 '+String(classics[x.doi.toLowerCase()]).padStart(2,'0')+'</b>':'')+'<span class="tag">'+E(x.journal)+'</span><small>'+E(x.date)+(x.cites!=null?' · 引用 '+x.cites:'')+'</small>'+(archive?'<span class="tag topic-pill">'+E(LiteratureTopics.labels[x.topic])+'</span>':'')+(x.picked?'◆ 精选':'')+'</div>'+cardActions(x,i)+'</div><h3>'+paperTitleLink(x,x.title)+'</h3>'+titleLine(x)+'<p>'+E(names(x).join(', '))+'</p>'+(archive?classificationLine(x):'')+inlineAbstract(x)+(a?'<p>'+E(a.positions||('第 '+(a.i+1)+' / '+names(x).length+' 位'))+' · '+E(a.status)+'</p>'+button('确认','review('+i+',1)')+button('排除','review('+i+',2)')+button('待核','review('+i+',0)'):'')+cardExtras(x,i)+'</article>'}).join('')+(!classic&&results.length>limit?button('加载更多','limit+=12;render()'):results.length?'':reversed?'<div class="panel">请先调整年份范围。</div>':'<div class="panel">暂无匹配论文。可放宽筛选条件后再试。</div>')
 }
 let active
 function cite(i){const x=results[i];if(x)LiteratureCitations.open(x)}

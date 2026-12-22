@@ -205,6 +205,22 @@ article .paper-facets { margin-block: 5px; }
 .citation-format .citation-preview { padding: 9px 12px; font-size: 15px; line-height: 1.55; }
 .citation-note { margin-top: 10px; }
 @media(max-width:650px){ #citation-dialog{padding:16px;} .citation-format .citation-preview{font-size:14px;} .citation-format-head h4{font-size:14px;} }
+
+/* Right-aligned compact article tools: cite, favourite, PDF. */
+.card-top { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 12px; align-items: start; }
+.card-meta { align-self:center; min-width:0; }
+.card-actions { display: flex; align-items:center; justify-content:flex-end; gap:6px; white-space:nowrap; }
+article .card-action { display:inline-grid; place-items:center; width:34px; min-width:34px; height:34px; padding:6px; margin:0; background:#fff; color:var(--accent-dark); border:1px solid var(--line); text-decoration:none; border-radius:3px; flex:none; cursor:pointer; }
+article .card-action svg { display:block; width:20px; height:20px; stroke:currentColor; stroke-width:1.55; stroke-linecap:round; stroke-linejoin:round; fill:none; }
+article .card-action:hover:not(:disabled), article .card-action:focus-visible { color:var(--accent-dark); background:var(--accent-soft); border-color:var(--accent); text-decoration:none; }
+article .card-action.is-saved { color:var(--accent); background:var(--accent-soft); border-color:#cdbbdf; }
+article .card-action.is-saved svg { fill:currentColor; }
+article .card-action.pdf-unavailable { color:var(--muted); border-color:var(--line); opacity:.35; cursor:default; }
+article .card-extras { display:flex; flex-wrap:wrap; align-items:center; gap:8px 13px; margin-top:10px; }
+article .card-extras:empty { display:none; }
+article .card-extras a,article .card-extras button { color:var(--accent); font-size:13px; padding:0; background:transparent; border:0; }
+article .card-extras button:hover { text-decoration:underline; }
+@media(max-width:650px){ .card-top{gap:7px;}.card-actions{gap:4px;}.card-meta{gap:3px 6px!important}.card-action{width:32px!important;min-width:32px!important;height:32px!important;padding:5px!important}.card-action svg{width:18px!important;height:18px!important} }
 </style></head>
 <body>
 <header>
@@ -238,6 +254,6 @@ article .paper-facets { margin-block: 5px; }
 <footer><small id="status"></small><br><details class="site-notes"><summary>数据库说明</summary><small>检索结果仍可能存在误收或漏收；引用次数来自各题录来源。中文要点为原摘要或论文内容的归纳，非完整译文；译稿和来源详情见题录。作者匹配以单位及标识为线索。收藏、关注和个人核对记录保存在当前浏览器中。</small></details></footer></main>
 <dialog id="modal"><form method="dialog"><button style="float:right">关闭 ×</button></form><div id="body"></div></dialog>
 <dialog id="citation-dialog" aria-label="引用文献"><form method="dialog" class="citation-close"><button type="submit">关闭 ×</button></form><div id="citation-content"></div></dialog>
-<script src="topics.js?v=research-facets1"></script><script src="title-format.js?v=title1"></script><script src="citations.js?v=nature-clean3"></script><script src="hub.js?v=editorial-citation1"></script></body></html>
+<script src="topics.js?v=research-facets1"></script><script src="title-format.js?v=title1"></script><script src="citations.js?v=nature-clean3"></script><script src="hub.js?v=card-actions1"></script></body></html>
 
 
