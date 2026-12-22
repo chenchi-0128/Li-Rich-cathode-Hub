@@ -9,17 +9,20 @@
   --accent: #643c8f;
   --accent-dark: #4a266e;
   --accent-soft: #f2edf8;
-  --serif: Georgia, "Noto Serif SC", "Songti SC", SimSun, serif;
-  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  /* Times New Roman covers Latin letters; Microsoft YaHei supplies Han glyphs.
+     The remaining fonts are fallbacks for visitors without the requested fonts. */
+  --mixed: "Times New Roman", "Liberation Serif", "Microsoft YaHei", "Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
+  --serif: var(--mixed);
+  --sans: var(--mixed);
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; background: #fff; color: var(--ink); font: 15px/1.65 var(--sans); }
+body { margin: 0; background: #fff; color: var(--ink); font: 16px/1.65 var(--sans); }
 header, main { width: min(100% - 72px, 1240px); margin-inline: auto; }
 header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px 24px; padding: 21px 0 17px; border-bottom: 1px solid var(--ink); }
 .masthead { display: flex; align-items: center; gap: 12px; }
 .brand-mark { display: grid; place-items: center; width: 43px; height: 43px; color: var(--accent); border: 1px solid var(--accent); font: italic 23px/1 var(--serif); }
-.wordmark { font: 700 clamp(24px, 3vw, 35px)/1.07 var(--serif); letter-spacing: -.8px; }
+.wordmark { font: 700 clamp(26px, 3vw, 34px)/1.1 var(--serif); letter-spacing: -.8px; }
 .masthead small { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 1.65px; margin-top: 5px; }
 .header-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; }
 .header-actions button { padding: 5px 10px; }
@@ -37,13 +40,13 @@ button:disabled { color: #77747c; opacity: .52; cursor: default; }
 .row, nav { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0; }
 .hero { padding: 30px 0 20px; border-bottom: 1px solid var(--line); }
 .hero .eyebrow { color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; }
-h1 { margin: 6px 0 15px; font: 700 clamp(27px, 4vw, 40px)/1.24 var(--serif); letter-spacing: -.5px; }
+h1 { margin: 6px 0 15px; font: 700 clamp(26px, 3.2vw, 34px)/1.34 var(--serif); letter-spacing: -.5px; }
 #stats { display: flex; align-items: center; flex-wrap: wrap; gap: 9px 24px; }
 #stats span { display: flex; align-items: baseline; gap: 7px; color: var(--muted); font-size: 13px; white-space: nowrap; }
 #stats b { color: var(--ink); font: 700 21px/1.2 var(--serif); font-variant-numeric: tabular-nums; }
 #stats span:first-child b { color: var(--accent); }
 nav { gap: 5px 24px; border-bottom: 1px solid var(--ink); margin: 0 0 20px; }
-nav button { background: transparent; padding: 13px 3px 11px; font-weight: 650; color: var(--ink); border: 0; border-radius: 0; border-bottom: 3px solid transparent; }
+nav button { background: transparent; padding: 12px 3px 10px; font-size: 16px; font-weight: 650; color: var(--ink); border: 0; border-radius: 0; border-bottom: 3px solid transparent; }
 nav button.on, nav button.on:hover:not(:disabled) { background: transparent; color: var(--accent-dark); border-color: var(--accent); }
 nav button:hover:not(:disabled) { background: transparent; color: var(--accent); }
 #search-form { margin: 0; gap: 10px; }
@@ -56,9 +59,9 @@ nav button:hover:not(:disabled) { background: transparent; color: var(--accent);
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 #topic-filters { margin-top: 15px; padding-top: 12px; border-top: 1px solid var(--line); }
 #topic-filters small, #facet-filters .row>small { font-weight: 600; margin-right: 4px; }
-#topic-filters button { white-space: nowrap; padding: 6px 11px; font-size: 13px; }
+#topic-filters button { white-space: nowrap; padding: 6px 11px; font-size: 14px; }
 #facet-filters { margin-top: 9px; }
-#facet-filters select { min-width: 145px; font-size: 13px; }
+#facet-filters select { min-width: 145px; font-size: 14px; }
 #facet-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 #facet-chips:empty { display: none; }
 .facet-chip { font-size: 12px; padding: 5px 8px; color: var(--accent-dark); background: var(--accent-soft); border-color: #dfd4e9; }
@@ -79,20 +82,20 @@ aside i { display: block; background: #b7a4cd; height: 2px; margin-top: 6px; }
 article { min-width: 0; padding: 23px 0 24px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
 article:first-child { padding-top: 15px; }
 article .row { gap: 6px 12px; }
-article h3 { margin: 10px 0 7px; font: 700 clamp(20px, 2.45vw, 27px)/1.31 var(--serif); letter-spacing: -.15px; color: var(--ink); }
+article h3 { margin: 10px 0 7px; font: 700 clamp(21px, 2.25vw, 25px)/1.35 var(--serif); letter-spacing: -.15px; color: var(--ink); }
 article h3, article .zh-title, article>p, article .card-abstract { max-width: 105ch; }
-article p { color: var(--muted); font-size: 14px; margin: 7px 0; }
-.zh-title { font-weight: 600; font-size: 16px; color: var(--ink); margin: 5px 0; }
+article p { color: var(--muted); font-size: 14.5px; margin: 7px 0; }
+.zh-title { font-weight: 600; font-size: 17px; line-height: 1.55; color: var(--ink); margin: 5px 0; }
 .tag { color: var(--accent-dark); font-size: 12px; font-weight: 650; padding: 0; background: transparent; }
 .tag + .tag, .topic-pill { font-weight: 500; border-left: 1px solid var(--line); padding-left: 9px; color: var(--muted); }
 .topic-pill { color: var(--accent-dark); }
 article>div.row:last-child { margin-top: 13px; }
 article>div.row:last-child a { font-size: 14px; font-weight: 550; }
-article button { padding: 5px 9px; font-size: 13px; }
+article button { padding: 5px 9px; font-size: 14px; }
 article button.on { background: var(--accent-soft); border-color: #d7c8e5; color: var(--accent-dark); }
 .card-abstract { margin: 15px 0 0; padding: 0 0 0 13px; border-left: 2px solid #bba8d1; background: transparent; }
 .card-abstract h4 { margin: 0 0 4px; color: var(--accent-dark); font-size: 13px; font-weight: 700; }
-.card-abstract p { margin: 0; white-space: pre-wrap; line-height: 1.8; color: #343239; font-size: 15px; }
+.card-abstract p { margin: 0; white-space: pre-wrap; line-height: 1.78; color: #343239; font-size: 15.5px; }
 .card-abstract small { display: block; margin-top: 6px; font-size: 12px; }
 .card-abstract.is-pending { border-color: var(--line); }
 .card-abstract.is-pending p { color: var(--muted); }
@@ -130,16 +133,17 @@ footer { margin: 28px 0 40px; padding-top: 14px; border-top: 1px solid var(--lin
   #stats b { font-size: 18px; }
   #stats span { font-size: 12px; gap: 5px; }
   nav { gap: 0 13px; margin-bottom: 16px; }
-  nav button { font-size: 14px; padding: 10px 2px 8px; }
+  nav button { font-size: 15px; padding: 10px 2px 8px; }
   #year-filters { flex: 1 1 100%; }
   #facet-filters select { flex: 1 1 140px; }
   #layout { display: block; }
   aside { position: static; max-height: 200px; border-right: 0; border-bottom: 1px solid var(--line); padding: 4px 0 12px; margin-bottom: 8px; }
-  article h3 { font-size: 22px; }
+  article h3 { font-size: 21px; line-height: 1.35; }
+  .zh-title { font-size: 16px; }
   article { padding-block: 18px; }
   article .row { gap: 6px 9px; }
   .card-abstract { padding-left: 10px; }
-  .card-abstract p { font-size: 14px; }
+  .card-abstract p { font-size: 14.5px; }
   dialog { padding: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
@@ -154,7 +158,7 @@ article .paper-facets { margin-block: 5px; }
 .site-notes { margin-top: 8px; padding: 5px 0; border: 0; background: transparent; color: var(--muted); font-size: 13px; }
 .site-notes summary { font-weight: 500; }
 #citation-dialog { width: min(700px,94%); }
-#citation-dialog h3 { margin: 0 75px 14px 0; font: 700 25px/1.3 var(--serif); }
+#citation-dialog h3 { margin: 0 75px 14px 0; font: 700 23px/1.35 var(--serif); }
 .citation-close { float: right; }
 .citation-close button { padding: 5px 9px; font-size: 13px; }
 .citation-paper { font-weight: 600; font-size: 16px; }
@@ -163,11 +167,24 @@ article .paper-facets { margin-block: 5px; }
 .citation-controls label { display: inline-block; font-size: 13px; color: var(--muted); }
 .citation-controls select { flex: 1 1 190px; min-width: 0; }
 #cite-number { width: 75px; }
-.citation-preview { padding: 14px 16px; border-left: 2px solid var(--accent); background: var(--light); font: 16px/1.7 var(--serif); overflow-wrap: anywhere; }
+.citation-preview { padding: 14px 16px; border-left: 2px solid var(--accent); background: var(--light); font: 16px/1.72 var(--serif); overflow-wrap: anywhere; }
 .citation-warning { font-size: 13px; color: #854d21; }
 .citation-note { display: block; font-size: 12px; line-height: 1.6; margin-top: 14px; }
 #cite-status { color: var(--accent-dark); font-size: 13px; }
 @media(max-width:650px){ #citation-dialog .citation-downloads button{flex:1 1 130px} #cite-number{width:62px} }
+
+/* Shared reference and interface hierarchy across every tab. */
+#q, #search-form select, #search-form button {font-size: 15px;}
+#year-filters label, #info, aside>small {font-size: 13.5px;}
+.facet-tag {font-size: 12px;}
+.card-abstract h4 {font-size: 14px;}
+.card-abstract small, .citation-note {font-size: 12.5px;}
+@media (max-width: 650px) {
+  #q, #search-form select, #search-form button {font-size: 14px;}
+  #year-filters label {font-size: 12.5px;}
+  .card-abstract h4 {font-size: 13.5px;}
+  .facet-tag {font-size: 11.5px;}
+}
 </style></head>
 <body>
 <header>
