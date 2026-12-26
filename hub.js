@@ -324,12 +324,12 @@ $('export').onclick=()=>{
  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));a.download='Li-Rich.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
 async function loadOxygen(){
- const files=['flags.json',...Array.from({length:7},(_,i)=>'extra'+i+'.json'),...Array.from({length:12},(_,i)=>'archive'+i+'.json?v=daily20261225pm'),'archive12.json?v=electrolyte1']
+ const files=['flags.json',...Array.from({length:7},(_,i)=>'extra'+i+'.json'),...Array.from({length:12},(_,i)=>'archive'+i+'.json?v=daily20261226am'),'archive12.json?v=electrolyte1']
  return Promise.all(files.map(async (p,i)=>{try{return await get(p)}catch{try{return await get(p+(p.includes('?')?'&':'?')+'retry=1')}catch{missing=true;return i?[]:{}}}}))
 }
 let missing=false
 async function init(){
- let [config,manual,updates,status,baseTitles,scopeTitles,electrolyteTopics,supplements,abstractTranslations,abstractState,abstractHighlights,...parts]=await Promise.all([get('config.json'),data('papers.json'),data('updates.json'),data('status.json'),data('titles.json').catch(()=>null),get('titles-expanded.json?v=electrolyte1').catch(()=>null),get('electrolyte-topics.json?v=daily20261225pm').catch(()=>({})),get('supplements.json?v=daily20261225pm').catch(()=>({})),get('abstracts-zh.json?v=daily20261225pm').catch(()=>({})),get('abstracts-status.json?v=daily20261225pm').catch(()=>({})),get('abstracts-highlights.json?v=daily20261225pm').catch(()=>({})),...Array.from({length:9},(_,i)=>get('part'+i+'.json'))])
+ let [config,manual,updates,status,baseTitles,scopeTitles,electrolyteTopics,supplements,abstractTranslations,abstractState,abstractHighlights,...parts]=await Promise.all([get('config.json'),data('papers.json'),data('updates.json'),data('status.json'),data('titles.json').catch(()=>null),get('titles-expanded.json?v=electrolyte1').catch(()=>null),get('electrolyte-topics.json?v=daily20261226am').catch(()=>({})),get('supplements.json?v=daily20261226am').catch(()=>({})),get('abstracts-zh.json?v=daily20261226am').catch(()=>({})),get('abstracts-status.json?v=daily20261226am').catch(()=>({})),get('abstracts-highlights.json?v=daily20261226am').catch(()=>({})),...Array.from({length:9},(_,i)=>get('part'+i+'.json'))])
  const translated=baseTitles||scopeTitles?Object.assign(Object.create(null),baseTitles,scopeTitles):null
  J=config.journals;W=config.weekly;P=combine(mergePeople(config.people));curated=manual
  let [flags,...additions]=await loadOxygen();parts.push(...additions);let map=new Map(),titles=new Set()
