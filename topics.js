@@ -77,6 +77,8 @@ const LiteratureTopics=(()=>{
  }
  const priority=['mechanism','modification','materials','electrolyte','engineering']
  const override={
+  '10.1016/j.jmat.2026.101401':'materials',
+  '10.1016/j.jelechem.2022.116317':'modification',
   '10.1002/adfm.202512038':'modification',
   '10.1002/adma.202202745':'mechanism',
   '10.1007/s12274-022-5333-z':'modification',
