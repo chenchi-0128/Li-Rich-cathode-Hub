@@ -77,6 +77,16 @@ const LiteratureTopics=(()=>{
  }
  const priority=['mechanism','modification','materials','electrolyte','engineering']
  const override={
+  '10.1016/j.jpowsour.2021.229793':'engineering',
+  '10.1016/j.jechem.2025.03.020':'electrolyte',
+  '10.1016/j.mattod.2025.05.002':'electrolyte',
+  '10.1021/acs.energyfuels.5c01527':'modification',
+  '10.1021/jacs.3c02041':'mechanism',
+  '10.1002/aenm.202403374':'electrolyte',
+  '10.1016/j.jallcom.2017.03.224':'materials',
+  '10.1016/j.jechem.2024.08.012':'modification',
+  '10.1021/acsenergylett.2c01637':'electrolyte',
+
   '10.1016/j.jmat.2026.101401':'materials',
   '10.1016/j.jelechem.2022.116317':'modification',
   '10.1002/adfm.202512038':'modification',
